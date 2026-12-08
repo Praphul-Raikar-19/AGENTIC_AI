@@ -1,0 +1,28 @@
+# Environment & secrets
+.env
+*.env
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local runtime databases, vector stores & logs
+data/chroma_db/
+data/checkpoints/
+data/runtime/
+*.db
+*.sqlite
+*.sqlite3
+n8n/data/
+n8n/files/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,25 @@
+# Core Multi-Agent, Workflow & Protocol Frameworks
+crewai>=1.15.0
+langgraph>=1.2.0
+langgraph-checkpoint-sqlite>=3.1.0
+langchain-ollama>=1.2.0
+langchain-openai>=1.8.0
+a2a-sdk[http-server]>=1.4.0
+
+# RAG & PDF Processing (pure-Python pdfplumber + NumPy/SQLite vector index + BM25)
+pdfplumber>=0.11.4
+numpy>=2.0.0
+rank-bm25>=0.2.2
+fpdf2>=2.9.0
+
+# API, UI, Configuration & Utilities
+fastapi>=0.165.0
+uvicorn>=0.55.0
+streamlit>=1.68.0
+httpx>=0.28.1
+pydantic-settings>=2.16.0
+python-dotenv>=1.2.0
+matplotlib>=3.11.0
+
+# Testing
+pytest>=9.2.0

@@ -1,0 +1,394 @@
+{
+  "enquiry_id": "ENQ-20261208-6F0ACC",
+  "thread_id": "ENQ-20261208-6F0ACC",
+  "student_name": "Aarav Sharma",
+  "student_email": "test.student@example.com",
+  "query": "How many books can an undergraduate student borrow from the central library, and what is the overdue fine per day?",
+  "source_channel": "e2e_demo_script",
+  "created_at": "2026-12-08T13:30:14.534667+00:00",
+  "category": "library",
+  "enquiry_analysis": {
+    "category": "library",
+    "intent_summary": "The student is asking about the number of books an undergraduate student can borrow from the central library and the overdue fine per day.",
+    "exception_requested": false,
+    "specialist_brief": "Please verify the updated library borrowing entitlement for undergraduate students and the overdue fine per book per day. Please confirm if the 2-calendar-day grace period applies to the fine calculation. Provide the most recent policy information for the A2A Policy Specialist.",
+    "raw_agent_output": "{\n  \"category\": \"library\",\n  \"intent_summary\": \"The student is asking about the number of books an undergraduate student can borrow from the central library and the overdue fine per day.\",\n  \"exception_requested\": false,\n  \"specialist_brief\": \"Please verify the updated library borrowing entitlement for undergraduate students and the overdue fine per book per day. Please confirm if the 2-calendar-day grace period applies to the fine calculation. Provide the most recent policy information for the A2A Policy Specialist.\""
+  },
+  "retrieved_passages": [
+    {
+      "chunk_id": "Academic_Regulations_Handbook_2025__p4__s1",
+      "source": "Academic_Regulations_Handbook_2025.pdf",
+      "doc_code": "HANDBOOK-2025",
+      "issued_by": "Academic Council",
+      "effective_date": "2025-08-01",
+      "page": 4,
+      "section": "Section 4.1 Library Borrowing Entitlement",
+      "content": "Section 4.1 Library Borrowing Entitlement: Undergraduate (UG) students are permitted to borrow up to 4 physical books at a time for a standard loan period of 14 days. Postgraduate (PG) and PhD scholars may borrow up to 6 physical books at a time for a loan period of 21 days.",
+      "score": 0.8153
+    },
+    {
+      "chunk_id": "Academic_Regulations_Handbook_2025__p4__s2",
+      "source": "Academic_Regulations_Handbook_2025.pdf",
+      "doc_code": "HANDBOOK-2025",
+      "issued_by": "Academic Council",
+      "effective_date": "2025-08-01",
+      "page": 4,
+      "section": "Section 4.2 Library Overdue Fines",
+      "content": "Section 4.2 Library Overdue Fines: Books returned after the due date incur an overdue fine of INR 5 per book per day.",
+      "score": 0.8309
+    },
+    {
+      "chunk_id": "Circular_Library_Update_2026_01__p1__s1",
+      "source": "Circular_Library_Update_2026_01.pdf",
+      "doc_code": "CIRCULAR LIB/2026/01",
+      "issued_by": "Chief Librarian",
+      "effective_date": "2026-01-18",
+      "page": 1,
+      "section": "Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1)",
+      "content": "Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1): Undergraduate (UG) borrowing entitlement is increased from 4 books to 6 physical books for a 14-day loan period. Postgraduate (PG) and PhD borrowing entitlement is increased from 6 books to 8 physical books for a 21-day loan period.",
+      "score": 0.69
+    },
+    {
+      "chunk_id": "Circular_Library_Update_2026_01__p1__s2",
+      "source": "Circular_Library_Update_2026_01.pdf",
+      "doc_code": "CIRCULAR LIB/2026/01",
+      "issued_by": "Chief Librarian",
+      "effective_date": "2026-01-18",
+      "page": 1,
+      "section": "Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2)",
+      "content": "Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2): A 2-calendar-day grace period applies immediately after the book due date with zero fine. Starting on day 3 overdue, a revised fine of INR 10 per book per day is charged (replacing the prior INR 5/day rule).",
+      "score": 0.7244
+    },
+    {
+      "chunk_id": "Academic_Regulations_Handbook_2025__p4__s3",
+      "source": "Academic_Regulations_Handbook_2025.pdf",
+      "doc_code": "HANDBOOK-2025",
+      "issued_by": "Academic Council",
+      "effective_date": "2025-08-01",
+      "page": 4,
+      "section": "Section 4.3 Reference Collection and Non-Issuable Material",
+      "content": "Section 4.3 Reference Collection and Non-Issuable Material: Reference textbooks, bound theses, rare manuscripts, and current print periodicals are strictly non-issuable and may only be consulted inside the Central Library reading hall.",
+      "score": 0.5424
+    },
+    {
+      "chunk_id": "Circular_Library_Update_2026_01__p1__s3",
+      "source": "Circular_Library_Update_2026_01.pdf",
+      "doc_code": "CIRCULAR LIB/2026/01",
+      "issued_by": "Chief Librarian",
+      "effective_date": "2026-01-18",
+      "page": 1,
+      "section": "Section 3 Off-Campus Digital Library Access",
+      "content": "Section 3 Off-Campus Digital Library Access: Remote access to IEEE Xplore, ACM Digital Library, and SpringerLink requires institutional SSO login paired with Campus VPN. Sharing portal credentials with unauthorized users leads to a 30-day suspension of library borrowing privileges.",
+      "score": 0.4504
+    }
+  ],
+  "a2a_exchange": {
+    "endpoint": "http://127.0.0.1:8001",
+    "agent_card_name": "Campus Policy Specialist Agent",
+    "agent_card_url": "http://127.0.0.1:8001/.well-known/agent-card.json",
+    "agent_card_raw": {
+      "name": "Campus Policy Specialist Agent",
+      "description": "Separate-process A2A specialist agent for Northbridge Institute of Technology. Performs deep RAG inspection over handbooks and circulars, detects temporal amendments and inter-office conflicts, and flags missing evidence or exceptional cases.",
+      "supportedInterfaces": [
+        {
+          "url": "http://127.0.0.1:8001",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        }
+      ],
+      "provider": {
+        "url": "http://127.0.0.1:8001",
+        "organization": "Northbridge Campus Helpdesk MAS"
+      },
+      "version": "1.0.0",
+      "capabilities": {
+        "streaming": false,
+        "pushNotifications": false
+      },
+      "defaultInputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "defaultOutputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "skills": [
+        {
+          "id": "campus_policy_conflict_analysis",
+          "name": "Campus Policy & Circular Conflict Analysis",
+          "description": "Analyzes attendance, examination, fee, and library policies; resolves superseding circulars; flags unresolved inter-office conflicts and exceptions.",
+          "tags": [
+            "rag",
+            "campus-policy",
+            "conflict-detection",
+            "crewai"
+          ],
+          "examples": [
+            "Check whether COE/2026/03 conflicts with DA/2026/03B for internship backlog exams.",
+            "Determine medical condonation eligibility under Academic Handbook vs AC/2026/02."
+          ]
+        }
+      ]
+    },
+    "task_id": "a5411e0f-9cf8-4c50-a46a-f92ffc950edf",
+    "context_id": "c5ef8816-e81d-4d1d-8e82-f521c770661d",
+    "status": "TASK_STATE_COMPLETED",
+    "request_payload": {
+      "method": "SendMessage",
+      "params": {
+        "message": {
+          "messageId": "c4151ed8-542e-442b-9981-1f566a7d55f6",
+          "role": "ROLE_USER",
+          "parts": [
+            {
+              "text": "{\"query\": \"How many books can an undergraduate student borrow from the central library, and what is the overdue fine per day?\", \"category\": \"library\", \"candidate_passages\": [{\"chunk_id\": \"Academic_Regulations_Handbook_2025__p4__s1\", \"source\": \"Academic_Regulations_Handbook_2025.pdf\", \"doc_code\": \"HANDBOOK-2025\", \"issued_by\": \"Academic Council\", \"effective_date\": \"2025-08-01\", \"page\": 4, \"section\": \"Section 4.1 Library Borrowing Entitlement\", \"content\": \"Section 4.1 Library Borrowing Entitlement: Undergraduate (UG) students are permitted to borrow up to 4 physical books at a time for a standard loan period of 14 days. Postgraduate (PG) and PhD scholars may borrow up to 6 physical books at a time for a loan period of 21 days.\", \"score\": 0.8153}, {\"chunk_id\": \"Academic_Regulations_Handbook_2025__p4__s2\", \"source\": \"Academic_Regulations_Handbook_2025.pdf\", \"doc_code\": \"HANDBOOK-2025\", \"issued_by\": \"Academic Council\", \"effective_date\": \"2025-08-01\", \"page\": 4, \"section\": \"Section 4.2 Library Overdue Fines\", \"content\": \"Section 4.2 Library Overdue Fines: Books returned after the due date incur an overdue fine of INR 5 per book per day.\", \"score\": 0.8309}, {\"chunk_id\": \"Circular_Library_Update_2026_01__p1__s1\", \"source\": \"Circular_Library_Update_2026_01.pdf\", \"doc_code\": \"CIRCULAR LIB/2026/01\", \"issued_by\": \"Chief Librarian\", \"effective_date\": \"2026-01-18\", \"page\": 1, \"section\": \"Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1)\", \"content\": \"Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1): Undergraduate (UG) borrowing entitlement is increased from 4 books to 6 physical books for a 14-day loan period. Postgraduate (PG) and PhD borrowing entitlement is increased from 6 books to 8 physical books for a 21-day loan period.\", \"score\": 0.69}, {\"chunk_id\": \"Circular_Library_Update_2026_01__p1__s2\", \"source\": \"Circular_Library_Update_2026_01.pdf\", \"doc_code\": \"CIRCULAR LIB/2026/01\", \"issued_by\": \"Chief Librarian\", \"effective_date\": \"2026-01-18\", \"page\": 1, \"section\": \"Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2)\", \"content\": \"Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2): A 2-calendar-day grace period applies immediately after the book due date with zero fine. Starting on day 3 overdue, a revised fine of INR 10 per book per day is charged (replacing the prior INR 5/day rule).\", \"score\": 0.7244}, {\"chunk_id\": \"Academic_Regulations_Handbook_2025__p4__s3\", \"source\": \"Academic_Regulations_Handbook_2025.pdf\", \"doc_code\": \"HANDBOOK-2025\", \"issued_by\": \"Academic Council\", \"effective_date\": \"2025-08-01\", \"page\": 4, \"section\": \"Section 4.3 Reference Collection and Non-Issuable Material\", \"content\": \"Section 4.3 Reference Collection and Non-Issuable Material: Reference textbooks, bound theses, rare manuscripts, and current print periodicals are strictly non-issuable and may only be consulted inside the Central Library reading hall.\", \"score\": 0.5424}, {\"chunk_id\": \"Circular_Library_Update_2026_01__p1__s3\", \"source\": \"Circular_Library_Update_2026_01.pdf\", \"doc_code\": \"CIRCULAR LIB/2026/01\", \"issued_by\": \"Chief Librarian\", \"effective_date\": \"2026-01-18\", \"page\": 1, \"section\": \"Section 3 Off-Campus Digital Library Access\", \"content\": \"Section 3 Off-Campus Digital Library Access: Remote access to IEEE Xplore, ACM Digital Library, and SpringerLink requires institutional SSO login paired with Campus VPN. Sharing portal credentials with unauthorized users leads to a 30-day suspension of library borrowing privileges.\", \"score\": 0.4504}]}",
+              "mediaType": "application/json"
+            }
+          ]
+        },
+        "configuration": {}
+      },
+      "id": "bafbcbcb-5c26-48c4-b444-9305f0eaef1e",
+      "jsonrpc": "2.0"
+    },
+    "response_payload": {
+      "result": {
+        "task": {
+          "id": "a5411e0f-9cf8-4c50-a46a-f92ffc950edf",
+          "contextId": "c5ef8816-e81d-4d1d-8e82-f521c770661d",
+          "status": {
+            "state": "TASK_STATE_COMPLETED",
+            "message": {
+              "messageId": "f88d5be6-3c6a-4adb-b81b-a5086d33ad33",
+              "contextId": "c5ef8816-e81d-4d1d-8e82-f521c770661d",
+              "taskId": "a5411e0f-9cf8-4c50-a46a-f92ffc950edf",
+              "role": "ROLE_AGENT",
+              "parts": [
+                {
+                  "text": "[resolved_with_amendment] The retrieved policy passages indicate that undergraduate students are permitted to borrow up to 4 physical books at a time for a standard loan period of 14 days, with an overdue fine of INR 5 per book per day. However, the 2026 circulars supersede these limits, allowing UG students to borrow up to 6 physical books for the same loan period, with a revised fine of INR 10 per book per day after a 2-calendar-day grace period. The superseding circulars also expand borrowing limits for postgraduate and PhD scholars. Therefore, the current policy is superseded by the 2026 circulars, and the recommended answer should reflect this change.",
+                  "mediaType": "text/plain"
+                }
+              ]
+            },
+            "timestamp": "2026-12-08T13:32:54.531606Z"
+          },
+          "artifacts": [
+            {
+              "artifactId": "4b7cafb8-3bb9-4e26-8bd4-6d57819ec991",
+              "name": "policy_specialist_analysis",
+              "parts": [
+                {
+                  "text": "{\"policy_status\": \"resolved_with_amendment\", \"specialist_summary\": \"The retrieved policy passages indicate that undergraduate students are permitted to borrow up to 4 physical books at a time for a standard loan period of 14 days, with an overdue fine of INR 5 per book per day. However, the 2026 circulars supersede these limits, allowing UG students to borrow up to 6 physical books for the same loan period, with a revised fine of INR 10 per book per day after a 2-calendar-day grace period. The superseding circulars also expand borrowing limits for postgraduate and PhD scholars. Therefore, the current policy is superseded by the 2026 circulars, and the recommended answer should reflect this change.\", \"recommended_answer\": \"Undergraduate students are permitted to borrow up to 6 physical books at a time for a standard loan period of 14 days, with a revised overdue fine of INR 10 per book per day after a 2-calendar-day grace period. This policy change is superseded by the 2026 circulars, which explicitly state the revised limits and fine. For the most up-to-date information, please refer to the Circular_Library_Update_2026_01.pdf document, Page 1, Section 2. [Circular_Library_Update_2026_01.pdf, Page 1, Section 2].\", \"conflicts_detected\": [{\"conflict_type\": \"superseded_amendment\", \"topic\": \"Library Borrowing Entitlement & Overdue Fine\", \"doc_a\": \"Academic_Regulations_Handbook_2025.pdf (Sections 4.1 & 4.2, 2025-08-01)\", \"doc_b\": \"Circular_Library_Update_2026_01.pdf (LIB/2026/01, 2026-01-18)\", \"summary\": \"Handbook limits UG to 4 books and INR 5/day fine; Circular LIB/2026/01 explicitly supersedes those limits to 6 books (UG) / 8 books (PG) and INR 10/day after a 2-day grace period.\", \"is_resolved\": true, \"resolution_note\": \"Resolved by temporal precedence: Circular LIB/2026/01 (2026-01-18) supersedes Handbook 2025.\"}], \"missing_evidence\": false, \"missing_evidence_reason\": \"\", \"is_exceptional_case\": false, \"exceptional_case_reason\": \"\", \"citations\": [{\"source\": \"Circular_Library_Update_2026_01.pdf\", \"page\": 1, \"section\": \"Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2)\", \"quote\": \"Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2): A 2-calendar-day grace period applies immediately after the book due date with zero fine. Starting on day 3 overdue, a revised fine of INR 10 per book per day is charged (replac\"}, {\"source\": \"Circular_Library_Update_2026_01.pdf\", \"page\": 1, \"section\": \"Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1)\", \"quote\": \"Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1): Undergraduate (UG) borrowing entitlement is increased from 4 books to 6 physical books for a 14-day loan period. Postgraduate (PG) and PhD borrowing entitlement is increased from 6 books to\"}]}",
+                  "mediaType": "application/json"
+                },
+                {
+                  "data": {
+                    "is_exceptional_case": false,
+                    "missing_evidence": false,
+                    "recommended_answer": "Undergraduate students are permitted to borrow up to 6 physical books at a time for a standard loan period of 14 days, with a revised overdue fine of INR 10 per book per day after a 2-calendar-day grace period. This policy change is superseded by the 2026 circulars, which explicitly state the revised limits and fine. For the most up-to-date information, please refer to the Circular_Library_Update_2026_01.pdf document, Page 1, Section 2. [Circular_Library_Update_2026_01.pdf, Page 1, Section 2].",
+                    "conflicts_detected": [
+                      {
+                        "resolution_note": "Resolved by temporal precedence: Circular LIB/2026/01 (2026-01-18) supersedes Handbook 2025.",
+                        "doc_a": "Academic_Regulations_Handbook_2025.pdf (Sections 4.1 & 4.2, 2025-08-01)",
+                        "is_resolved": true,
+                        "summary": "Handbook limits UG to 4 books and INR 5/day fine; Circular LIB/2026/01 explicitly supersedes those limits to 6 books (UG) / 8 books (PG) and INR 10/day after a 2-day grace period.",
+                        "topic": "Library Borrowing Entitlement & Overdue Fine",
+                        "conflict_type": "superseded_amendment",
+                        "doc_b": "Circular_Library_Update_2026_01.pdf (LIB/2026/01, 2026-01-18)"
+                      }
+                    ],
+                    "exceptional_case_reason": "",
+                    "specialist_summary": "The retrieved policy passages indicate that undergraduate students are permitted to borrow up to 4 physical books at a time for a standard loan period of 14 days, with an overdue fine of INR 5 per book per day. However, the 2026 circulars supersede these limits, allowing UG students to borrow up to 6 physical books for the same loan period, with a revised fine of INR 10 per book per day after a 2-calendar-day grace period. The superseding circulars also expand borrowing limits for postgraduate and PhD scholars. Therefore, the current policy is superseded by the 2026 circulars, and the recommended answer should reflect this change.",
+                    "citations": [
+                      {
+                        "page": 1.0,
+                        "source": "Circular_Library_Update_2026_01.pdf",
+                        "quote": "Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2): A 2-calendar-day grace period applies immediately after the book due date with zero fine. Starting on day 3 overdue, a revised fine of INR 10 per book per day is charged (replac",
+                        "section": "Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2)"
+                      },
+                      {
+                        "page": 1.0,
+                        "source": "Circular_Library_Update_2026_01.pdf",
+                        "quote": "Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1): Undergraduate (UG) borrowing entitlement is increased from 4 books to 6 physical books for a 14-day loan period. Postgraduate (PG) and PhD borrowing entitlement is increased from 6 books to",
+                        "section": "Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1)"
+                      }
+                    ],
+                    "policy_status": "resolved_with_amendment",
+                    "missing_evidence_reason": ""
+                  },
+                  "mediaType": "application/json"
+                }
+              ]
+            }
+          ],
+          "history": [
+            {
+              "messageId": "c4151ed8-542e-442b-9981-1f566a7d55f6",
+              "contextId": "c5ef8816-e81d-4d1d-8e82-f521c770661d",
+              "taskId": "a5411e0f-9cf8-4c50-a46a-f92ffc950edf",
+              "role": "ROLE_USER",
+              "parts": [
+                {
+                  "text": "{\"query\": \"How many books can an undergraduate student borrow from the central library, and what is the overdue fine per day?\", \"category\": \"library\", \"candidate_passages\": [{\"chunk_id\": \"Academic_Regulations_Handbook_2025__p4__s1\", \"source\": \"Academic_Regulations_Handbook_2025.pdf\", \"doc_code\": \"HANDBOOK-2025\", \"issued_by\": \"Academic Council\", \"effective_date\": \"2025-08-01\", \"page\": 4, \"section\": \"Section 4.1 Library Borrowing Entitlement\", \"content\": \"Section 4.1 Library Borrowing Entitlement: Undergraduate (UG) students are permitted to borrow up to 4 physical books at a time for a standard loan period of 14 days. Postgraduate (PG) and PhD scholars may borrow up to 6 physical books at a time for a loan period of 21 days.\", \"score\": 0.8153}, {\"chunk_id\": \"Academic_Regulations_Handbook_2025__p4__s2\", \"source\": \"Academic_Regulations_Handbook_2025.pdf\", \"doc_code\": \"HANDBOOK-2025\", \"issued_by\": \"Academic Council\", \"effective_date\": \"2025-08-01\", \"page\": 4, \"section\": \"Section 4.2 Library Overdue Fines\", \"content\": \"Section 4.2 Library Overdue Fines: Books returned after the due date incur an overdue fine of INR 5 per book per day.\", \"score\": 0.8309}, {\"chunk_id\": \"Circular_Library_Update_2026_01__p1__s1\", \"source\": \"Circular_Library_Update_2026_01.pdf\", \"doc_code\": \"CIRCULAR LIB/2026/01\", \"issued_by\": \"Chief Librarian\", \"effective_date\": \"2026-01-18\", \"page\": 1, \"section\": \"Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1)\", \"content\": \"Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1): Undergraduate (UG) borrowing entitlement is increased from 4 books to 6 physical books for a 14-day loan period. Postgraduate (PG) and PhD borrowing entitlement is increased from 6 books to 8 physical books for a 21-day loan period.\", \"score\": 0.69}, {\"chunk_id\": \"Circular_Library_Update_2026_01__p1__s2\", \"source\": \"Circular_Library_Update_2026_01.pdf\", \"doc_code\": \"CIRCULAR LIB/2026/01\", \"issued_by\": \"Chief Librarian\", \"effective_date\": \"2026-01-18\", \"page\": 1, \"section\": \"Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2)\", \"content\": \"Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2): A 2-calendar-day grace period applies immediately after the book due date with zero fine. Starting on day 3 overdue, a revised fine of INR 10 per book per day is charged (replacing the prior INR 5/day rule).\", \"score\": 0.7244}, {\"chunk_id\": \"Academic_Regulations_Handbook_2025__p4__s3\", \"source\": \"Academic_Regulations_Handbook_2025.pdf\", \"doc_code\": \"HANDBOOK-2025\", \"issued_by\": \"Academic Council\", \"effective_date\": \"2025-08-01\", \"page\": 4, \"section\": \"Section 4.3 Reference Collection and Non-Issuable Material\", \"content\": \"Section 4.3 Reference Collection and Non-Issuable Material: Reference textbooks, bound theses, rare manuscripts, and current print periodicals are strictly non-issuable and may only be consulted inside the Central Library reading hall.\", \"score\": 0.5424}, {\"chunk_id\": \"Circular_Library_Update_2026_01__p1__s3\", \"source\": \"Circular_Library_Update_2026_01.pdf\", \"doc_code\": \"CIRCULAR LIB/2026/01\", \"issued_by\": \"Chief Librarian\", \"effective_date\": \"2026-01-18\", \"page\": 1, \"section\": \"Section 3 Off-Campus Digital Library Access\", \"content\": \"Section 3 Off-Campus Digital Library Access: Remote access to IEEE Xplore, ACM Digital Library, and SpringerLink requires institutional SSO login paired with Campus VPN. Sharing portal credentials with unauthorized users leads to a 30-day suspension of library borrowing privileges.\", \"score\": 0.4504}]}",
+                  "mediaType": "application/json"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "id": "bafbcbcb-5c26-48c4-b444-9305f0eaef1e",
+      "jsonrpc": "2.0"
+    },
+    "latency_ms": 11643.7
+  },
+  "specialist_analysis": {
+    "policy_status": "resolved_with_amendment",
+    "specialist_summary": "The retrieved policy passages indicate that undergraduate students are permitted to borrow up to 4 physical books at a time for a standard loan period of 14 days, with an overdue fine of INR 5 per book per day. However, the 2026 circulars supersede these limits, allowing UG students to borrow up to 6 physical books for the same loan period, with a revised fine of INR 10 per book per day after a 2-calendar-day grace period. The superseding circulars also expand borrowing limits for postgraduate and PhD scholars. Therefore, the current policy is superseded by the 2026 circulars, and the recommended answer should reflect this change.",
+    "recommended_answer": "Undergraduate students are permitted to borrow up to 6 physical books at a time for a standard loan period of 14 days, with a revised overdue fine of INR 10 per book per day after a 2-calendar-day grace period. This policy change is superseded by the 2026 circulars, which explicitly state the revised limits and fine. For the most up-to-date information, please refer to the Circular_Library_Update_2026_01.pdf document, Page 1, Section 2. [Circular_Library_Update_2026_01.pdf, Page 1, Section 2].",
+    "conflicts_detected": [
+      {
+        "conflict_type": "superseded_amendment",
+        "topic": "Library Borrowing Entitlement & Overdue Fine",
+        "doc_a": "Academic_Regulations_Handbook_2025.pdf (Sections 4.1 & 4.2, 2025-08-01)",
+        "doc_b": "Circular_Library_Update_2026_01.pdf (LIB/2026/01, 2026-01-18)",
+        "summary": "Handbook limits UG to 4 books and INR 5/day fine; Circular LIB/2026/01 explicitly supersedes those limits to 6 books (UG) / 8 books (PG) and INR 10/day after a 2-day grace period.",
+        "is_resolved": true,
+        "resolution_note": "Resolved by temporal precedence: Circular LIB/2026/01 (2026-01-18) supersedes Handbook 2025."
+      }
+    ],
+    "missing_evidence": false,
+    "missing_evidence_reason": "",
+    "is_exceptional_case": false,
+    "exceptional_case_reason": "",
+    "citations": [
+      {
+        "source": "Circular_Library_Update_2026_01.pdf",
+        "page": 1,
+        "section": "Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2)",
+        "quote": "Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2): A 2-calendar-day grace period applies immediately after the book due date with zero fine. Starting on day 3 overdue, a revised fine of INR 10 per book per day is charged (replac"
+      },
+      {
+        "source": "Circular_Library_Update_2026_01.pdf",
+        "page": 1,
+        "section": "Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1)",
+        "quote": "Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1): Undergraduate (UG) borrowing entitlement is increased from 4 books to 6 physical books for a 14-day loan period. Postgraduate (PG) and PhD borrowing entitlement is increased from 6 books to"
+      }
+    ]
+  },
+  "conflicts_detected": [
+    {
+      "conflict_type": "superseded_amendment",
+      "topic": "Library Borrowing Entitlement & Overdue Fine",
+      "doc_a": "Academic_Regulations_Handbook_2025.pdf (Sections 4.1 & 4.2, 2025-08-01)",
+      "doc_b": "Circular_Library_Update_2026_01.pdf (LIB/2026/01, 2026-01-18)",
+      "summary": "Handbook limits UG to 4 books and INR 5/day fine; Circular LIB/2026/01 explicitly supersedes those limits to 6 books (UG) / 8 books (PG) and INR 10/day after a 2-day grace period.",
+      "is_resolved": true,
+      "resolution_note": "Resolved by temporal precedence: Circular LIB/2026/01 (2026-01-18) supersedes Handbook 2025."
+    }
+  ],
+  "missing_evidence": false,
+  "is_exceptional_case": false,
+  "citations": [
+    {
+      "source": "Circular_Library_Update_2026_01.pdf",
+      "page": 1,
+      "section": "Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2)",
+      "quote": "Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2): A 2-calendar-day grace period applies immediately after the book due date with zero fine. Starting on day 3 overdue, a revised fine of INR 10 per book per day is charged (replac"
+    },
+    {
+      "source": "Circular_Library_Update_2026_01.pdf",
+      "page": 1,
+      "section": "Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1)",
+      "quote": "Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1): Undergraduate (UG) borrowing entitlement is increased from 4 books to 6 physical books for a 14-day loan period. Postgraduate (PG) and PhD borrowing entitlement is increased from 6 books to"
+    }
+  ],
+  "reviewer_report": {
+    "review_passed": true,
+    "review_notes": "The draft response accurately reflects the superseded policy change as per the 2026 circulars. However, it is recommended to include a clear statement on the resolved conflict and the superseding circulars in the final response for better clarity.",
+    "raw_agent_output": "{\n  \"review_passed\": true,\n  \"review_notes\": \"The draft response accurately reflects the superseded policy change as per the 2026 circulars. However, it is recommended to include a clear statement on the resolved conflict and the superseding circulars in the final response for better clarity.\",\n  \"draft_response\": \"Dear Aarav Sharma,\\n\\nThank you for reaching out to the Northbridge Campus Helpdesk. We are happy to assist you with your query.\\n\\nUndergraduate students are permitted to borrow up to 6 physical books at a time for a standard loan period of 14 days, with a revised overdue fine of INR 10 per book per day after a 2-calendar-day grace period. This policy change is superseded by the 2026 circulars, which explicitly state the revised limits and fine. For the most up-to-date information, please refer to the Circular_Library_Update_2026_01.pdf document, Page 1, Section 2.\\n\\nPlease note that the 2026 circulars supersede the limits and fine stated in the Academic_Regulations_Handbook_2025.pdf document, which allowed undergraduate students to borrow up to 4 books and incur an overdue fine of INR 5 per book per day. The superseding circulars also expand borrowing limits for postgraduate and PhD scholars.\\n\\nIf you have any further questions or concerns, please do not hesitate to contact us.\\n\\nThank you for your understanding.\\n\\nBest regards,\\nNorthbridge Campus Helpdesk Team\\n\\nSources Cited:\\n- [Circular_Library_Update_2026_01.pdf, Page 1, Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2)]\\n- [Circular_Library_Update_2026_01.pdf, Page 1, Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1)]\""
+  },
+  "route_category": "standard_verified",
+  "needs_human_approval": false,
+  "escalation_reasons": [],
+  "draft_response": "Dear Aarav Sharma,\n\nThank you for reaching out to the Northbridge Campus Helpdesk. We are happy to assist you with your query.\n\nUndergraduate students are permitted to borrow up to 6 physical books at a time for a standard loan period of 14 days, with a revised overdue fine of INR 10 per book per day after a 2-calendar-day grace period. This policy change is superseded by the 2026 circulars, which explicitly state the revised limits and fine. For the most up-to-date information, please refer to the Circular_Library_Update_2026_01.pdf document, Page 1, Section 2.\n\nPlease note that the 2026 circulars supersede the limits and fine stated in the Academic_Regulations_Handbook_2025.pdf document, which allowed undergraduate students to borrow up to 4 books and incur an overdue fine of INR 5 per book per day. The superseding circulars also expand borrowing limits for postgraduate and PhD scholars.\n\nIf you have any further questions or concerns, please do not hesitate to contact us.\n\nThank you for your understanding.\n\nBest regards,\nNorthbridge Campus Helpdesk Team\n\nSources Cited:\n- [Circular_Library_Update_2026_01.pdf, Page 1, Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2)]\n- [Circular_Library_Update_2026_01.pdf, Page 1, Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1)]",
+  "workflow_status": "approved_dispatched",
+  "human_decision": "approved",
+  "staff_reviewer": "Dr. Meera Kulkarni",
+  "staff_notes": "Verified LIB/2026/01 supersedes Handbook 2025 Sections 4.1 & 4.2.",
+  "final_response": "Dear Aarav Sharma,\n\nThank you for reaching out to the Northbridge Campus Helpdesk. We are happy to assist you with your query.\n\nUndergraduate students are permitted to borrow up to 6 physical books at a time for a standard loan period of 14 days, with a revised overdue fine of INR 10 per book per day after a 2-calendar-day grace period. This policy change is superseded by the 2026 circulars, which explicitly state the revised limits and fine. For the most up-to-date information, please refer to the Circular_Library_Update_2026_01.pdf document, Page 1, Section 2.\n\nPlease note that the 2026 circulars supersede the limits and fine stated in the Academic_Regulations_Handbook_2025.pdf document, which allowed undergraduate students to borrow up to 4 books and incur an overdue fine of INR 5 per book per day. The superseding circulars also expand borrowing limits for postgraduate and PhD scholars.\n\nIf you have any further questions or concerns, please do not hesitate to contact us.\n\nThank you for your understanding.\n\nBest regards,\nNorthbridge Campus Helpdesk Team\n\nSources Cited:\n- [Circular_Library_Update_2026_01.pdf, Page 1, Section 2 Revised Overdue Fine and Grace Period (Supersedes Handbook Section 4.2)]\n- [Circular_Library_Update_2026_01.pdf, Page 1, Section 1 Expanded Borrowing Limits (Supersedes Handbook Section 4.1)]",
+  "n8n_dispatch_result": {
+    "ok": false,
+    "status_code": 0,
+    "webhook_url": "http://127.0.0.1:5678/webhook/campus-decision",
+    "error": "[WinError 10061] No connection could be made because the target machine actively refused it"
+  },
+  "trace_events": [
+    {
+      "timestamp": "2026-12-08T13:30:14.534667+00:00",
+      "node": "intake",
+      "summary": "Enquiry received from channel 'e2e_demo_script'.",
+      "details": {
+        "enquiry_id": "ENQ-20261208-6F0ACC"
+      }
+    },
+    {
+      "timestamp": "2026-12-08T13:32:42.896026+00:00",
+      "node": "enquiry_node",
+      "summary": "CrewAI Enquiry Agent classified topic='library', retrieved 6 passage(s).",
+      "details": {
+        "category": "library",
+        "retrieved_count": 6
+      }
+    },
+    {
+      "timestamp": "2026-12-08T13:32:54.542640+00:00",
+      "node": "a2a_specialist_node",
+      "summary": "A2A call to Campus Policy Specialist Agent (task=a5411e0f-9cf8-4c50-a46a-f92ffc950edf) returned status='resolved_with_amendment' in 11643.7ms.",
+      "details": {
+        "task_id": "a5411e0f-9cf8-4c50-a46a-f92ffc950edf",
+        "policy_status": "resolved_with_amendment",
+        "conflicts_count": 1,
+        "citations_count": 2,
+        "latency_ms": 11643.7
+      }
+    },
+    {
+      "timestamp": "2026-12-08T13:33:05.438752+00:00",
+      "node": "reviewer_node",
+      "summary": "CrewAI Response Reviewer routed to 'standard_verified' (escalation_flags=0).",
+      "details": {
+        "route_category": "standard_verified",
+        "escalation_reasons": []
+      }
+    },
+    {
+      "timestamp": "2026-12-08T13:33:05.442394+00:00",
+      "node": "standard_prepare_node",
+      "summary": "Standard verified response queued for quick staff approval before email dispatch.",
+      "details": {}
+    },
+    {
+      "timestamp": "2026-12-08T13:33:05.944432+00:00",
+      "node": "human_approval_node",
+      "summary": "Staff 'Dr. Meera Kulkarni' recorded decision='approved'.",
+      "details": {
+        "decision": "approved",
+        "staff_name": "Dr. Meera Kulkarni",
+        "staff_notes": "Verified LIB/2026/01 supersedes Handbook 2025 Sections 4.1 & 4.2."
+      }
+    },
+    {
+      "timestamp": "2026-12-08T13:33:08.415661+00:00",
+      "node": "n8n_dispatch_approved_node",
+      "summary": "Triggered n8n decision webhook for approved email dispatch (ok=False).",
+      "details": {
+        "ok": false,
+        "status_code": 0,
+        "webhook_url": "http://127.0.0.1:5678/webhook/campus-decision",
+        "error": "[WinError 10061] No connection could be made because the target machine actively refused it"
+      }
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "name": "Campus Helpdesk Multi-Agent RAG Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "campus-enquiry",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b1a1c001-0001-4000-8000-000000000001",
+      "name": "Webhook: Receive Campus Enquiry",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 220],
+      "webhookId": "campus-enquiry-webhook"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/api/enquiries",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ student_name: $json.body.student_name || 'Student', student_email: $json.body.student_email, query: $json.body.query, source_channel: 'n8n_webhook', enquiry_id: $json.body.enquiry_id || null }) }}",
+        "options": {
+          "timeout": 240000
+        }
+      },
+      "id": "b1a1c001-0001-4000-8000-000000000002",
+      "name": "HTTP Request: Invoke Campus Helpdesk App",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 220]
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst res = $input.first().json;\nconst entry = {\n  logged_at: new Date().toISOString(),\n  event: 'enquiry_intake',\n  enquiry_id: res.enquiry_id,\n  student_name: res.student_name,\n  student_email: res.student_email,\n  category: res.category,\n  route_category: res.route_category,\n  workflow_status: res.workflow_status,\n  needs_human_approval: Boolean(res.needs_human_approval),\n  conflicts_count: Array.isArray(res.conflicts_detected) ? res.conflicts_detected.length : 0,\n  citations_count: Array.isArray(res.citations) ? res.citations.length : 0,\n  a2a_task_id: res.a2a_exchange ? res.a2a_exchange.task_id : ''\n};\nfs.mkdirSync('/files', { recursive: true });\nfs.appendFileSync('/files/campus_enquiries_log.jsonl', JSON.stringify(entry) + '\\n', 'utf8');\nreturn [{ json: { ...res, n8n_intake_logged: true, n8n_log_entry: entry } }];"
+      },
+      "id": "b1a1c001-0001-4000-8000-000000000003",
+      "name": "Code: Log Intake to File",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 220]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "b1a1c001-0001-4000-8000-000000000004",
+      "name": "Respond to Enquiry Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1000, 220]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "campus-decision",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b1a1c001-0001-4000-8000-000000000005",
+      "name": "Webhook: Staff Decision Dispatch",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 520],
+      "webhookId": "campus-decision-webhook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-approved",
+              "leftValue": "={{ $json.body.human_decision }}",
+              "rightValue": "approved",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b1a1c001-0001-4000-8000-000000000006",
+      "name": "IF: Staff Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [480, 520]
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body || $input.first().json;\nconst citations = Array.isArray(b.citations) ? b.citations : [];\nconst conflicts = Array.isArray(b.conflicts_detected) ? b.conflicts_detected : [];\nconst citationsText = citations.length\n  ? citations.map(c => `- [${c.source}, Page ${c.page}, ${c.section}]`).join('\\n')\n  : '- No external policy citations applicable (staff-adjudicated response).';\nconst conflictText = conflicts.length\n  ? conflicts.map(c => `- ${c.topic} (${c.is_resolved ? 'Resolved' : 'Escalated'}): ${c.summary}`).join('\\n')\n  : 'None';\nconst textBody = [\n  `Northbridge Institute of Technology - Campus Helpdesk`,\n  `Enquiry ID: ${b.enquiry_id}`,\n  `Student: ${b.student_name}`,\n  `Question: ${b.query}`,\n  ``,\n  `--- Staff-Approved Response ---`,\n  b.final_response || '',\n  ``,\n  `--- Circular Conflict / Amendment Notes ---`,\n  conflictText,\n  ``,\n  `--- Verified Policy Citations ---`,\n  citationsText,\n  ``,\n  `Reviewed & Approved by: ${b.staff_reviewer || 'Academic Staff'}`,\n  `Staff Notes: ${b.staff_notes || 'Approved for dispatch.'}`,\n  `Approved Timestamp: ${b.timestamp || new Date().toISOString()}`\n].join('\\n');\nreturn [{ json: { ...b, formatted_subject: b.email_subject || `Northbridge Campus Helpdesk Response [${b.enquiry_id}]`, formatted_text: textBody } }];"
+      },
+      "id": "b1a1c001-0001-4000-8000-000000000007",
+      "name": "Code: Format Approved Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 420]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $json.sender_email || $json.student_email }}",
+        "toEmail": "={{ $json.student_email }}",
+        "subject": "={{ $json.formatted_subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.formatted_text }}",
+        "options": {}
+      },
+      "id": "b1a1c001-0001-4000-8000-000000000008",
+      "name": "Send Email (Gmail SMTP)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [980, 420]
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst prev = $('Code: Format Approved Email').first().json;\nconst mailRes = $input.first().json;\nconst entry = {\n  logged_at: new Date().toISOString(),\n  event: 'human_approved_dispatch',\n  enquiry_id: prev.enquiry_id,\n  student_email: prev.student_email,\n  human_decision: 'approved',\n  staff_reviewer: prev.staff_reviewer,\n  staff_notes: prev.staff_notes,\n  email_sent: true,\n  smtp_message_id: mailRes.messageId || '',\n  smtp_accepted: mailRes.accepted || [prev.student_email]\n};\nfs.mkdirSync('/files', { recursive: true });\nfs.appendFileSync('/files/campus_outcomes_log.jsonl', JSON.stringify(entry) + '\\n', 'utf8');\nreturn [{ json: { ok: true, ...entry, smtp_response: mailRes } }];"
+      },
+      "id": "b1a1c001-0001-4000-8000-000000000009",
+      "name": "Code: Log Approved Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1220, 420]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "b1a1c001-0001-4000-8000-000000000010",
+      "name": "Respond to Decision Webhook (Approved)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1460, 420]
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst b = $input.first().json.body || $input.first().json;\nconst entry = {\n  logged_at: new Date().toISOString(),\n  event: 'human_rejected_hold',\n  enquiry_id: b.enquiry_id,\n  student_email: b.student_email,\n  human_decision: 'rejected',\n  staff_reviewer: b.staff_reviewer,\n  staff_notes: b.staff_notes,\n  email_sent: false,\n  reason: b.staff_notes || 'Rejected during staff HITL review; no student email dispatched.'\n};\nfs.mkdirSync('/files', { recursive: true });\nfs.appendFileSync('/files/campus_outcomes_log.jsonl', JSON.stringify(entry) + '\\n', 'utf8');\nreturn [{ json: { ok: true, ...entry } }];"
+      },
+      "id": "b1a1c001-0001-4000-8000-000000000011",
+      "name": "Code: Log Rejected Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 640]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "b1a1c001-0001-4000-8000-000000000012",
+      "name": "Respond to Decision Webhook (Rejected)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1000, 640]
+    }
+  ],
+  "connections": {
+    "Webhook: Receive Campus Enquiry": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: Invoke Campus Helpdesk App",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request: Invoke Campus Helpdesk App": {
+      "main": [
+        [
+          {
+            "node": "Code: Log Intake to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code: Log Intake to File": {
+      "main": [
+        [
+          {
+            "node": "Respond to Enquiry Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Staff Decision Dispatch": {
+      "main": [
+        [
+          {
+            "node": "IF: Staff Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF: Staff Approved?": {
+      "main": [
+        [
+          {
+            "node": "Code: Format Approved Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code: Log Rejected Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code: Format Approved Email": {
+      "main": [
+        [
+          {
+            "node": "Send Email (Gmail SMTP)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email (Gmail SMTP)": {
+      "main": [
+        [
+          {
+            "node": "Code: Log Approved Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code: Log Approved Outcome": {
+      "main": [
+        [
+          {
+            "node": "Respond to Decision Webhook (Approved)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code: Log Rejected Outcome": {
+      "main": [
+        [
+          {
+            "node": "Respond to Decision Webhook (Rejected)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

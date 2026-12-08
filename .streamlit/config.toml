@@ -1,0 +1,21 @@
+[theme]
+primaryColor = "#1D4ED8"
+baseRadius = "0.5rem"
+paddingTop = "1rem"
+paddingBottom = "2rem"
+showWidgetBorder = true
+
+[theme.light]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F8FAFC"
+textColor = "#0F172A"
+borderColor = "#CBD5E1"
+linkColor = "#1D4ED8"
+
+[theme.dark]
+primaryColor = "#3B82F6"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#111827"
+textColor = "#F1F5F9"
+borderColor = "#334155"
+linkColor = "#93C5FD"
