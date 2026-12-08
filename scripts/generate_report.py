@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from fpdf import FPDF
 from fpdf.enums import XPos, YPos
+import pdfplumber
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PDF = ROOT / "docs" / "Campus_Helpdesk_Report.pdf"
@@ -308,6 +309,12 @@ def build_report() -> None:
     OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
     pdf.output(str(OUT_PDF))
     print(f"Generated report: {OUT_PDF} ({pdf.page} pages)")
+
+    with pdfplumber.open(str(OUT_PDF)) as doc:
+        for i, page in enumerate(doc.pages, start=1):
+            img_path = OUT_PDF.parent / f"report_page_{i}.png"
+            page.to_image(resolution=200).save(str(img_path))
+            print(f"Saved report image: {img_path}")
 
 
 if __name__ == "__main__":
