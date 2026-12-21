@@ -1,36 +1,36 @@
 {
-  "enquiry_id": "ENQ-20261208-9FF136",
-  "thread_id": "ENQ-20261208-9FF136",
+  "enquiry_id": "ENQ-20261221-74CC0E",
+  "thread_id": "ENQ-20261221-74CC0E",
   "student_name": "Sneha Iyer",
-  "student_email": "test.student@example.com",
+  "student_email": "j6y34fwc4w4f2wop@ethereal.email",
   "query": "Are students allowed to keep pets in campus hostel rooms?",
-  "source_channel": "e2e_demo_script",
-  "created_at": "2026-12-08T13:34:53.871124+00:00",
+  "source_channel": "n8n_webhook",
+  "created_at": "2026-12-21T06:27:54.399279+00:00",
   "category": "out_of_scope",
   "enquiry_analysis": {
     "category": "out_of_scope",
-    "intent_summary": "The student is asking about the policy on keeping pets in campus hostel rooms.",
+    "intent_summary": "The student is asking about the policy on keeping pets in campus hostel rooms, which is not a standard policy and may not be relevant to the institution's general policies.",
     "exception_requested": false,
-    "specialist_brief": "Please provide information on whether students are allowed to keep pets in campus hostel rooms. If there are any specific rules or regulations regarding this, please outline them. If not, please advise on the next steps or alternative arrangements that can be made.",
-    "raw_agent_output": "{\n  \"category\": \"out_of_scope\",\n  \"intent_summary\": \"The student is asking about the policy on keeping pets in campus hostel rooms.\",\n  \"exception_requested\": false,\n  \"specialist_brief\": \"Please provide information on whether students are allowed to keep pets in campus hostel rooms. If there are any specific rules or regulations regarding this, please outline them. If not, please advise on the next steps or alternative arrangements that can be made.\"\n}"
+    "specialist_brief": "Please investigate and provide guidance on whether keeping pets in hostel rooms is allowed or not, and if so, what the requirements or restrictions are. If not, please explain the reasoning behind this policy. Consider consulting with relevant stakeholders such as the hostel management or facilities team.",
+    "raw_agent_output": "{\n  \"category\": \"out_of_scope\",\n  \"intent_summary\": \"The student is asking about the policy on keeping pets in campus hostel rooms, which is not a standard policy and may not be relevant to the institution's general policies.\",\n  \"exception_requested\": false,\n  \"specialist_brief\": \"Please investigate and provide guidance on whether keeping pets in hostel rooms is allowed or not, and if so, what the requirements or restrictions are. If not, please explain the reasoning behind this policy. Consider consulting with relevant stakeholders such as the hostel management or facilities team.\"\n}"
   },
   "retrieved_passages": [],
   "a2a_exchange": {
-    "endpoint": "http://127.0.0.1:8001",
+    "endpoint": "http://a2a-specialist:8001",
     "agent_card_name": "Campus Policy Specialist Agent",
-    "agent_card_url": "http://127.0.0.1:8001/.well-known/agent-card.json",
+    "agent_card_url": "http://a2a-specialist:8001/.well-known/agent-card.json",
     "agent_card_raw": {
       "name": "Campus Policy Specialist Agent",
       "description": "Separate-process A2A specialist agent for Northbridge Institute of Technology. Performs deep RAG inspection over handbooks and circulars, detects temporal amendments and inter-office conflicts, and flags missing evidence or exceptional cases.",
       "supportedInterfaces": [
         {
-          "url": "http://127.0.0.1:8001",
+          "url": "http://a2a-specialist:8001",
           "protocolBinding": "JSONRPC",
           "protocolVersion": "1.0"
         }
       ],
       "provider": {
-        "url": "http://127.0.0.1:8001",
+        "url": "http://a2a-specialist:8001",
         "organization": "Northbridge Campus Helpdesk MAS"
       },
       "version": "1.0.0",
@@ -64,14 +64,14 @@
         }
       ]
     },
-    "task_id": "3419b219-eba2-401c-ad03-4999a00981bb",
-    "context_id": "729b6fe3-0527-4118-a800-80864e50de20",
+    "task_id": "dc632742-96c3-46f9-87a9-618298da7ad3",
+    "context_id": "6c6c4fb8-3048-4585-b672-2c5cb5b1b169",
     "status": "TASK_STATE_COMPLETED",
     "request_payload": {
       "method": "SendMessage",
       "params": {
         "message": {
-          "messageId": "a0dcd843-2e72-4ddc-8e17-0ba5eeefc165",
+          "messageId": "13d2f736-7979-4258-a0d8-ba2c1901d589",
           "role": "ROLE_USER",
           "parts": [
             {
@@ -82,20 +82,20 @@
         },
         "configuration": {}
       },
-      "id": "f16c4602-6d4b-479e-ac3a-9be573ba6335",
+      "id": "5bac5802-676e-4ff2-b4a7-2b3f3faa82e0",
       "jsonrpc": "2.0"
     },
     "response_payload": {
       "result": {
         "task": {
-          "id": "3419b219-eba2-401c-ad03-4999a00981bb",
-          "contextId": "729b6fe3-0527-4118-a800-80864e50de20",
+          "id": "dc632742-96c3-46f9-87a9-618298da7ad3",
+          "contextId": "6c6c4fb8-3048-4585-b672-2c5cb5b1b169",
           "status": {
             "state": "TASK_STATE_COMPLETED",
             "message": {
-              "messageId": "c344b359-8bc4-4f4a-8b6f-4cca6f24bd50",
-              "contextId": "729b6fe3-0527-4118-a800-80864e50de20",
-              "taskId": "3419b219-eba2-401c-ad03-4999a00981bb",
+              "messageId": "e8148699-d5e9-40bb-9498-8c04f6043fad",
+              "contextId": "6c6c4fb8-3048-4585-b672-2c5cb5b1b169",
+              "taskId": "dc632742-96c3-46f9-87a9-618298da7ad3",
               "role": "ROLE_AGENT",
               "parts": [
                 {
@@ -104,11 +104,11 @@
                 }
               ]
             },
-            "timestamp": "2026-12-08T13:35:20.129094Z"
+            "timestamp": "2026-12-21T06:28:11.983736Z"
           },
           "artifacts": [
             {
-              "artifactId": "4429c839-ba7f-4b7a-bfaa-baca06c5eec7",
+              "artifactId": "2ed35f3d-1b3d-4557-8f49-e539443fcf59",
               "name": "policy_specialist_analysis",
               "parts": [
                 {
@@ -117,15 +117,15 @@
                 },
                 {
                   "data": {
-                    "is_exceptional_case": false,
-                    "missing_evidence": true,
-                    "recommended_answer": "I could not find any official college handbook section or circular addressing your question in our policy repository. Because policy evidence is missing, I am escalating your enquiry to campus administrative staff for an official response.",
-                    "conflicts_detected": [],
-                    "exceptional_case_reason": "",
-                    "specialist_summary": "Policy Specialist search across all 6 indexed campus policy PDFs found no authoritative evidence addressing this question.",
-                    "citations": [],
                     "policy_status": "missing_evidence",
-                    "missing_evidence_reason": "No supplied campus regulation or circular provides authoritative rules covering this topic (all retrieved passages fell below relevance threshold)."
+                    "conflicts_detected": [],
+                    "specialist_summary": "Policy Specialist search across all 6 indexed campus policy PDFs found no authoritative evidence addressing this question.",
+                    "is_exceptional_case": false,
+                    "citations": [],
+                    "recommended_answer": "I could not find any official college handbook section or circular addressing your question in our policy repository. Because policy evidence is missing, I am escalating your enquiry to campus administrative staff for an official response.",
+                    "exceptional_case_reason": "",
+                    "missing_evidence_reason": "No supplied campus regulation or circular provides authoritative rules covering this topic (all retrieved passages fell below relevance threshold).",
+                    "missing_evidence": true
                   },
                   "mediaType": "application/json"
                 }
@@ -134,9 +134,9 @@
           ],
           "history": [
             {
-              "messageId": "a0dcd843-2e72-4ddc-8e17-0ba5eeefc165",
-              "contextId": "729b6fe3-0527-4118-a800-80864e50de20",
-              "taskId": "3419b219-eba2-401c-ad03-4999a00981bb",
+              "messageId": "13d2f736-7979-4258-a0d8-ba2c1901d589",
+              "contextId": "6c6c4fb8-3048-4585-b672-2c5cb5b1b169",
+              "taskId": "dc632742-96c3-46f9-87a9-618298da7ad3",
               "role": "ROLE_USER",
               "parts": [
                 {
@@ -148,10 +148,10 @@
           ]
         }
       },
-      "id": "f16c4602-6d4b-479e-ac3a-9be573ba6335",
+      "id": "5bac5802-676e-4ff2-b4a7-2b3f3faa82e0",
       "jsonrpc": "2.0"
     },
-    "latency_ms": 1917.4
+    "latency_ms": 124.47
   },
   "specialist_analysis": {
     "policy_status": "missing_evidence",
@@ -170,27 +170,27 @@
   "citations": [],
   "reviewer_report": {
     "review_passed": false,
-    "review_notes": "Draft response requires additional information and clarification to address the student's query. Please ensure that the response is grounded in the Policy Specialist's cited documents and clearly explains any superseded circulars or unresolved conflicts. The response should also be polished and ready for staff review or dispatch.",
-    "raw_agent_output": "{\n  \"review_passed\": false,\n  \"review_notes\": \"Draft response requires additional information and clarification to address the student's query. Please ensure that the response is grounded in the Policy Specialist's cited documents and clearly explains any superseded circulars or unresolved conflicts. The response should also be polished and ready for staff review or dispatch.\",\n  \"draft_response\": \"Dear Sneha Iyer,\\n\\nThank you for reaching out to the Northbridge Campus Helpdesk regarding your inquiry about keeping pets in campus hostel rooms. I am writing to provide you with an update on our policy regarding this matter.\\n\\nAfter conducting a thorough search across our policy repository, I was unable to find any official college handbook section or circular addressing your question. This is because policy evidence is missing, and I am escalating your enquiry to campus administrative staff for an official response.\\n\\nPlease note that I have checked all 6 indexed campus policy PDFs and found no authoritative evidence addressing this topic. I have also verified that there are no circular conflicts or amendments that supersede the 2025 Handbook.\\n\\nIn light of this, I am flagging your enquiry for Campus Staff adjudication/approval before final confirmation. This means that our administrative staff will review your enquiry and provide a response that is grounded in our policies and procedures.\\n\\nIf you have any further questions or concerns, please do not hesitate to reach out to us. We are here to assist you.\\n\\nThank you for your understanding, and we look forward to providing you with a response from our administrative staff.\\n\\nBest regards,\\nNorthbridge Campus Helpdesk Team\\n\\nSources Cited:\\nNone\"\n}"
+    "review_notes": "Brief compliance audit summary for staff: The student query on keeping pets in campus hostel rooms lacks authoritative evidence in the policy repository. The case has been flagged for Campus Staff adjudication/approval before final confirmation.",
+    "raw_agent_output": "{\n  \"review_passed\": false,\n  \"review_notes\": \"Brief compliance audit summary for staff: The student query on keeping pets in campus hostel rooms lacks authoritative evidence in the policy repository. The case has been flagged for Campus Staff adjudication/approval before final confirmation.\",\n  \"draft_response\": \"Dear Sneha Iyer,\\n\\nThank you for reaching out to the Northbridge Campus Helpdesk regarding your query on keeping pets in campus hostel rooms. I am writing to inform you that, after conducting a thorough search across our policy repository, I could not find any official college handbook section or circular addressing your question.\\n\\nBecause policy evidence is missing, I am escalating your enquiry to campus administrative staff for an official response. I will ensure that your query is handled promptly and in accordance with our institution's policies.\\n\\nPlease be assured that your query is being taken seriously, and we will provide you with a detailed response as soon as possible.\\n\\nThank you for your understanding, and please do not hesitate to contact us if you have any further questions or concerns.\\n\\nBest regards,\\nNorthbridge Campus Helpdesk Team\\n\\nSources Cited:\\nNone\"\n}"
   },
   "route_category": "escalate_conflict_or_missing",
   "needs_human_approval": true,
   "escalation_reasons": [
     "Missing Evidence: No supplied campus regulation or circular provides authoritative rules covering this topic (all retrieved passages fell below relevance threshold)."
   ],
-  "draft_response": "Dear Sneha Iyer,\n\nThank you for reaching out to the Northbridge Campus Helpdesk regarding your inquiry about keeping pets in campus hostel rooms. I am writing to provide you with an update on our policy regarding this matter.\n\nAfter conducting a thorough search across our policy repository, I was unable to find any official college handbook section or circular addressing your question. This is because policy evidence is missing, and I am escalating your enquiry to campus administrative staff for an official response.\n\nPlease note that I have checked all 6 indexed campus policy PDFs and found no authoritative evidence addressing this topic. I have also verified that there are no circular conflicts or amendments that supersede the 2025 Handbook.\n\nIn light of this, I am flagging your enquiry for Campus Staff adjudication/approval before final confirmation. This means that our administrative staff will review your enquiry and provide a response that is grounded in our policies and procedures.\n\nIf you have any further questions or concerns, please do not hesitate to reach out to us. We are here to assist you.\n\nThank you for your understanding, and we look forward to providing you with a response from our administrative staff.\n\nBest regards,\nNorthbridge Campus Helpdesk Team\n\nSources Cited:\nNone",
+  "draft_response": "Dear Sneha Iyer,\n\nThank you for reaching out to the Northbridge Campus Helpdesk regarding your query on keeping pets in campus hostel rooms. I am writing to inform you that, after conducting a thorough search across our policy repository, I could not find any official college handbook section or circular addressing your question.\n\nBecause policy evidence is missing, I am escalating your enquiry to campus administrative staff for an official response. I will ensure that your query is handled promptly and in accordance with our institution's policies.\n\nPlease be assured that your query is being taken seriously, and we will provide you with a detailed response as soon as possible.\n\nThank you for your understanding, and please do not hesitate to contact us if you have any further questions or concerns.\n\nBest regards,\nNorthbridge Campus Helpdesk Team\n\nSources Cited:\nNone",
   "workflow_status": "awaiting_human_approval",
   "trace_events": [
     {
-      "timestamp": "2026-12-08T13:34:53.871124+00:00",
+      "timestamp": "2026-12-21T06:27:54.399289+00:00",
       "node": "intake",
-      "summary": "Enquiry received from channel 'e2e_demo_script'.",
+      "summary": "Enquiry received from channel 'n8n_webhook'.",
       "details": {
-        "enquiry_id": "ENQ-20261208-9FF136"
+        "enquiry_id": "ENQ-20261221-74CC0E"
       }
     },
     {
-      "timestamp": "2026-12-08T13:35:18.213334+00:00",
+      "timestamp": "2026-12-21T06:28:11.861139+00:00",
       "node": "enquiry_node",
       "summary": "CrewAI Enquiry Agent classified topic='out_of_scope', retrieved 0 passage(s).",
       "details": {
@@ -199,19 +199,19 @@
       }
     },
     {
-      "timestamp": "2026-12-08T13:35:20.133988+00:00",
+      "timestamp": "2026-12-21T06:28:11.988064+00:00",
       "node": "a2a_specialist_node",
-      "summary": "A2A call to Campus Policy Specialist Agent (task=3419b219-eba2-401c-ad03-4999a00981bb) returned status='missing_evidence' in 1917.4ms.",
+      "summary": "A2A call to Campus Policy Specialist Agent (task=dc632742-96c3-46f9-87a9-618298da7ad3) returned status='missing_evidence' in 124.47ms.",
       "details": {
-        "task_id": "3419b219-eba2-401c-ad03-4999a00981bb",
+        "task_id": "dc632742-96c3-46f9-87a9-618298da7ad3",
         "policy_status": "missing_evidence",
         "conflicts_count": 0,
         "citations_count": 0,
-        "latency_ms": 1917.4
+        "latency_ms": 124.47
       }
     },
     {
-      "timestamp": "2026-12-08T13:35:30.226485+00:00",
+      "timestamp": "2026-12-21T06:28:17.302783+00:00",
       "node": "reviewer_node",
       "summary": "CrewAI Response Reviewer routed to 'escalate_conflict_or_missing' (escalation_flags=1).",
       "details": {
@@ -222,7 +222,7 @@
       }
     },
     {
-      "timestamp": "2026-12-08T13:35:30.227542+00:00",
+      "timestamp": "2026-12-21T06:28:17.303718+00:00",
       "node": "escalate_triage_node",
       "summary": "Escalated to Campus Staff due to unresolved circular conflict or missing evidence.",
       "details": {
@@ -231,5 +231,20 @@
         ]
       }
     }
-  ]
+  ],
+  "n8n_intake_logged": true,
+  "n8n_log_entry": {
+    "logged_at": "2026-12-21T06:28:17.415Z",
+    "event": "enquiry_intake",
+    "enquiry_id": "ENQ-20261221-74CC0E",
+    "student_name": "Sneha Iyer",
+    "student_email": "j6y34fwc4w4f2wop@ethereal.email",
+    "category": "out_of_scope",
+    "route_category": "escalate_conflict_or_missing",
+    "workflow_status": "awaiting_human_approval",
+    "needs_human_approval": true,
+    "conflicts_count": 0,
+    "citations_count": 0,
+    "a2a_task_id": "dc632742-96c3-46f9-87a9-618298da7ad3"
+  }
 }

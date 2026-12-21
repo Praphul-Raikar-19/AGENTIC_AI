@@ -49,20 +49,31 @@ st.session_state.setdefault("last_submission", None)
 st.session_state.setdefault("preset_choice", "Custom enquiry")
 
 
+@st.cache_resource
+def get_http_client() -> httpx.Client:
+    is_local_http = BACKEND_URL.startswith("http://")
+    return httpx.Client(timeout=10.0, verify=not is_local_http, trust_env=False)
+
+
 @st.cache_data(ttl="5s")
+def _fetch_health_cached(backend_url: str) -> dict[str, Any]:
+    r = get_http_client().get(f"{backend_url}/health", timeout=5.0)
+    r.raise_for_status()
+    return r.json()
+
+
 def fetch_health(backend_url: str) -> dict[str, Any]:
     try:
-        r = httpx.get(f"{backend_url}/health", timeout=1.0)
-        r.raise_for_status()
-        return r.json()
+        return _fetch_health_cached(backend_url)
     except Exception as exc:
+        _fetch_health_cached.clear()
         return {"status": "offline", "error": str(exc)}
 
 
 @st.cache_data(ttl="5s")
 def fetch_enquiries(backend_url: str) -> list[dict[str, Any]]:
     try:
-        r = httpx.get(f"{backend_url}/api/enquiries", timeout=1.5)
+        r = get_http_client().get(f"{backend_url}/api/enquiries", timeout=5.0)
         r.raise_for_status()
         return r.json()
     except Exception:
@@ -72,7 +83,7 @@ def fetch_enquiries(backend_url: str) -> list[dict[str, Any]]:
 @st.cache_data(ttl="15s")
 def fetch_documents(backend_url: str) -> list[dict[str, Any]]:
     try:
-        r = httpx.get(f"{backend_url}/api/documents", timeout=1.5)
+        r = get_http_client().get(f"{backend_url}/api/documents", timeout=5.0)
         r.raise_for_status()
         return r.json()
     except Exception:
@@ -82,7 +93,7 @@ def fetch_documents(backend_url: str) -> list[dict[str, Any]]:
 @st.cache_data(ttl="5s")
 def fetch_n8n_logs(backend_url: str) -> dict[str, Any]:
     try:
-        r = httpx.get(f"{backend_url}/api/n8n/logs", timeout=1.5)
+        r = get_http_client().get(f"{backend_url}/api/n8n/logs", timeout=5.0)
         r.raise_for_status()
         return r.json()
     except Exception:
@@ -90,7 +101,7 @@ def fetch_n8n_logs(backend_url: str) -> dict[str, Any]:
 
 
 def clear_cached_views() -> None:
-    fetch_health.clear()
+    _fetch_health_cached.clear()
     fetch_enquiries.clear()
     fetch_n8n_logs.clear()
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from contextlib import asynccontextmanager
 import json
 import logging
@@ -28,9 +29,13 @@ logger = logging.getLogger("campus_backend")
 
 
 @asynccontextmanager
-async def lifespan(_app: FastAPI):
+async def lifespan(app: FastAPI):
     ensure_index_ready()
-    yield
+    app.state.http_client = httpx.AsyncClient(timeout=2.0)
+    try:
+        yield
+    finally:
+        await app.state.http_client.aclose()
 
 
 app = FastAPI(
@@ -41,25 +46,27 @@ app = FastAPI(
 )
 
 
-@app.get("/health")
-def health() -> dict[str, Any]:
-    settings = get_settings()
-    a2a_ok = False
-    a2a_info: dict[str, Any] = {}
+async def _probe_json(client: httpx.AsyncClient, url: str, timeout_s: float) -> tuple[bool, dict[str, Any]]:
     try:
-        r = httpx.get(f"{settings.a2a_server_url.rstrip('/')}/health", timeout=0.8)
-        if r.status_code == 200:
-            a2a_ok = True
-            a2a_info = r.json()
+        resp = await client.get(url, timeout=timeout_s)
+        if resp.status_code == 200:
+            try:
+                return True, resp.json()
+            except Exception:
+                return True, {}
+        return False, {"status_code": resp.status_code}
     except Exception as exc:
-        a2a_info = {"error": str(exc)}
+        return False, {"error": str(exc) or type(exc).__name__}
 
-    n8n_ok = False
-    try:
-        nr = httpx.get(f"{settings.n8n_base_url.rstrip('/')}/healthz", timeout=0.5)
-        n8n_ok = nr.status_code == 200
-    except Exception:
-        n8n_ok = False
+
+@app.get("/health")
+async def health() -> dict[str, Any]:
+    settings = get_settings()
+    client: httpx.AsyncClient = app.state.http_client
+    (a2a_ok, a2a_info), (n8n_ok, _) = await asyncio.gather(
+        _probe_json(client, f"{settings.a2a_server_url.rstrip('/')}/health", timeout_s=1.5),
+        _probe_json(client, f"{settings.n8n_base_url.rstrip('/')}/healthz", timeout_s=0.4),
+    )
 
     docs_count = 0
     idx_file = chunks_index_path()

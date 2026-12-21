@@ -124,39 +124,39 @@ def build_one_pager() -> None:
     )
 
     # 6. Test cases and Expected outcome
-    pdf.section("6. Test cases and Expected outcome (Live Verified E2E + Automated Pytest Suite)")
+    pdf.section("6. Test cases and Expected outcome (Live Docker + n8n + IMAP Verified & Pytest)")
     headers = ["Test Case & ID", "Input Scenario", "Route & Expected Outcome", "Observed Result"]
     widths = [35, 58, 49, 48]
     rows = [
         [
-            "TC1: Library Rules\nENQ-20261208-6F0ACC",
+            "TC1: Library Rules\nENQ-20261221-7EAF54",
             "UG borrowing limit & daily overdue fine?",
-            "standard_verified -> Reconcile LIB/2026/01 over Handbook; Approve & cite.",
-            "PASS (A2A a5411e0f): Cited LIB/2026/01 p.1 S1-2 (6 books, INR 10/day); approved_dispatched.",
+            "standard_verified -> Reconcile LIB/2026/01 over Handbook; Approve & email.",
+            "PASS (A2A 0930fb8a): Cited LIB/2026/01 p.1 S1-2; n8n SMTP sent & IMAP INBOX verified.",
         ],
         [
-            "TC2: Exam Conflict\nENQ-20261208-E6A27A",
+            "TC2: Exam Conflict\nENQ-20261221-E8ABE4",
             "Internship miss, 3 backlogs & late fee waiver?",
             "escalate_conflict_or_missing -> Flag COE vs DA conflict; Staff Approve.",
-            "PASS (A2A 10cccb8b): Flagged unresolved COE/2026/03 vs DA/2026/03B; approved_dispatched.",
+            "PASS (A2A ab79eb79): Flagged COE vs DA (6 cites); SMTP sent & IMAP verified (UID 2).",
         ],
         [
-            "TC3: Attendance\nENQ-20261208-2ACB78",
+            "TC3: Attendance\nENQ-20261221-F06C94",
             "67% theory & 74% lab medical condonation?",
             "escalate_exceptional -> Apply AC/2026/02 limits; Staff Reject & log.",
-            "PASS (A2A 80549237): Escalated exceptional petition; Staff rejected -> rejected_logged.",
+            "PASS (A2A d0d2ddaa): Escalated AC/2026/02; Staff rejected -> n8n email_sent=false.",
         ],
         [
-            "TC4: Missing Policy\nENQ-20261208-9FF136",
+            "TC4: Missing Policy\nENQ-20261221-74CC0E",
             "Are pets allowed in hostel rooms?",
             "escalate_conflict_or_missing -> Zero hallucination; pause for HITL.",
-            "PASS (A2A 3419b219): 0 passages > 0.45 threshold (Citations: 0); awaiting_human_approval.",
+            "PASS (A2A dc632742): Citations: 0; n8n intake logged & paused (awaiting_human_approval).",
         ],
         [
             "TC5: Automated Suite\ntests/test_workflow & ui",
             "Chunking, RAG, conflict, HITL, 4 UI tabs",
             "All unit, graph & Streamlit AppTest checks pass.",
-            "PASS: pytest -v tests/ -> 7 passed in 12.01s; Agent API 0 console warnings.",
+            "PASS: pytest -v tests/ -> 7 passed in 44.29s (RAG, conflicts, HITL, Streamlit UI).",
         ],
     ]
     pdf.set_font("Helvetica", "B", 7.4)
@@ -187,18 +187,17 @@ def build_one_pager() -> None:
     # 7. Conclusion
     pdf.section(
         "7. Conclusion:",
-        "The Campus Helpdesk Assistant fulfills multi-agent role separation, cross-process A2A exchange, citation-grounded "
-        "Hybrid RAG, circular conflict detection, and LangGraph HITL approval/rejection across a working Streamlit and FastAPI "
-        "stack. Live n8n Docker SMTP email sending and IMAP receipt verification are ready to execute once Docker Desktop and "
-        "local .env Gmail App Password credentials are configured.",
+        "The containerized Campus Helpdesk Assistant achieves multi-agent role separation, cross-process A2A exchange, "
+        "citation-grounded Hybrid RAG, circular conflict detection, LangGraph HITL approval/rejection, live Docker "
+        "n8n webhook intake/outcome logging, real SMTP email dispatch, and IMAP INBOX receipt verification.",
     )
 
     # 8. Documents (ex: Git-repo)
     pdf.section(
         "8. Documents (ex: Git-repo)",
-        "GitHub Repository: https://github.com/Praphul-Raikar-19/AGENTIC_AI (branch main)  |  Key Artifacts: README.md, "
-        "docs/workflow_diagram.png, docs/Campus_Helpdesk_Report.pdf, n8n/campus_helpdesk_workflow.json, "
-        "data/documents/*.pdf (6 policy PDFs), docs/evidence/*.json (4 E2E traces), tests/test_workflow.py, .env.example.",
+        "GitHub: https://github.com/Praphul-Raikar-19/AGENTIC_AI (main)  |  Artifacts: README.md, docker-compose.yml, "
+        "Dockerfile, docs/workflow_diagram.png, docs/Campus_Helpdesk_Report.pdf, n8n/campus_helpdesk_workflow.json, "
+        "data/documents/*.pdf (6 PDFs), docs/evidence/*.json & n8n_*.jsonl, tests/test_workflow.py, .env.example.",
     )
 
     pdf.set_y(-9.5)

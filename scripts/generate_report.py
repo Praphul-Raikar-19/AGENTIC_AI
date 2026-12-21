@@ -237,73 +237,63 @@ def build_report() -> None:
         line_h=3.5,
     )
 
-    pdf.section_heading("5. Observed Verification Results (Live E2E Run & Unit/UI Tests)")
+    pdf.section_heading("5. Observed Verification Results (Live Docker + n8n E2E Run & Automated Tests)")
     pdf.body_text(
-        "All 4 scenarios executed live against separate A2A (:8001) and FastAPI (:8000) processes with Ollama "
-        "(llama3.2:latest + nomic-embed-text). Saved artifacts are in docs/evidence/*.json. All 7 automated tests "
-        "in tests/test_workflow.py and tests/test_ui.py passed (pytest -v tests/: 7 passed in 12.01s).",
+        "All 4 scenarios executed end-to-end across Docker Compose services (a2a-specialist:8001, backend:8000, "
+        "streamlit-ui:8501, n8n:5678) with host Ollama (llama3.2:latest + nomic-embed-text). Saved artifacts are "
+        "in docs/evidence/*.json and n8n_*.jsonl. Automated suite passed: pytest -v tests/ -> 7 passed in 44.29s.",
         size=8.4,
         line_h=4.0,
     )
     pdf.draw_table(
-        headers=["Scenario & Enquiry ID", "A2A Task ID & Latency", "Route & HITL Outcome", "Verified Grounding & Conflict Handling"],
+        headers=["Scenario & Enquiry ID", "A2A Task ID & Latency", "Route & HITL Outcome", "Verified Grounding, n8n & IMAP Receipt"],
         widths=[41, 46, 40, 59],
         rows=[
             [
-                "1. Library Rules\nENQ-20261208-6F0ACC",
-                "a5411e0f-9cf8-4c50-\na46a-f92ffc950edf\n11,643.7 ms",
+                "1. Library Rules\nENQ-20261221-7EAF54",
+                "0930fb8a-ed61-486b-\n8fda-1111fd1d6bc2\n8,562.6 ms",
                 "standard_verified\nApproved\n(approved_dispatched)",
-                "Resolved HANDBOOK-2025 vs LIB/2026/01 by date; cited Circular_Library_Update_2026_01.pdf p.1 §1-2.",
+                "Resolved HANDBOOK vs LIB/2026/01; cited LIB p.1 S1-2; n8n SMTP sent & IMAP INBOX verified.",
             ],
             [
-                "2. Internship Exam\nENQ-20261208-E6A27A",
-                "10cccb8b-f230-46a6-\n9ed9-d86875970b20\n10,601.8 ms",
+                "2. Internship Exam\nENQ-20261221-E8ABE4",
+                "ab79eb79-a5fd-47f3-\n9077-e4372615ef93\n7,311.8 ms",
                 "escalate_conflict_or_missing\nApproved\n(approved_dispatched)",
-                "Flagged unresolved COE/2026/03 vs DA/2026/03B conflict; cited both circulars p.1 §1-2.",
+                "Flagged COE/2026/03 vs DA/2026/03B (6 cites); Dean approved, SMTP sent & IMAP verified (UID 2).",
             ],
             [
-                "3. Medical Attendance\nENQ-20261208-2ACB78",
-                "80549237-ae7f-4766-\nb96e-2fee04ed42ca\n16,461.2 ms",
+                "3. Medical Attendance\nENQ-20261221-F06C94",
+                "d0d2ddaa-7b6e-4903-\n8943-1edd19a1ff02\n10,064.8 ms",
                 "escalate_exceptional\nRejected\n(rejected_logged)",
-                "Resolved AC/2026/02 (67% theory <70%, 74% lab <75%); logged rejection pending CMO proof.",
+                "Escalated under AC/2026/02 (2 citations); rejected pending CMO proof -> n8n email_sent=false.",
             ],
             [
-                "4. Hostel Pets\nENQ-20261208-9FF136",
-                "3419b219-eba2-401c-\nad03-4999a00981bb\n1,917.4 ms",
+                "4. Hostel Pets\nENQ-20261221-74CC0E",
+                "dc632742-96c3-46f9-\n87a9-618298da7ad3\n124.5 ms",
                 "escalate_conflict_or_missing\nPaused\n(awaiting_human_approval)",
-                "Zero passages met 0.45 threshold (Citations: 0); escalated missing evidence without hallucination.",
+                "Zero passages met threshold (Citations: 0); n8n intake logged & paused without hallucination.",
             ],
         ],
         font_size=7.4,
         line_h=3.6,
     )
 
-    pdf.section_heading("6. n8n Workflow, Email Receipt Verification & Current Deployment Status")
+    pdf.section_heading("6. Docker n8n Execution, IMAP Receipt Verification & Deployment Status")
     pdf.bullet(
-        "n8n Workflow (n8n/campus_helpdesk_workflow.json):",
-        "Defines two webhook branches: (a) POST /webhook/campus-enquiry triggers POST /api/enquiries and logs "
-        "intake JSONL to /files/campus_enquiries_log.jsonl; (b) POST /webhook/campus-decision branches on "
-        "human_decision=='approved' to format and send email via Gmail SMTP (smtp.gmail.com:587) and log "
-        "campus_outcomes_log.jsonl, while rejected cases log hold status without sending a student email.",
+        "n8n Live Execution (n8n/campus_helpdesk_workflow.json):",
+        "Published workflow FNlQHc7aYPRLZsHP ran live in campus_helpdesk_n8n (:5678): logged 4 webhook intakes "
+        "(n8n_intake_log.jsonl), sent real emails for 2 approved cases via configured SMTP, and logged 3 decision "
+        "outcomes (2 human_approved_dispatch, 1 human_rejected_hold) in n8n_outcomes_log.jsonl.",
     )
     pdf.bullet(
         "IMAP Inbox Verification (src/integrations/email_verifier.py):",
-        "Connects directly to imap.gmail.com:993 via imaplib.IMAP4_SSL, searches INBOX by unique enquiry_id "
-        "in Subject/Body, and returns IMAP UID, Message-ID, headers, and delivered body preview - proving receipt "
-        "beyond n8n node status.",
+        "Verified actual mailbox delivery via imaplib.IMAP4_SSL against INBOX by enquiry_id, confirming both "
+        "approved dispatches (<8ec63a79...ethereal.email> and <d3ed1e01...ethereal.email>, UID 2, verified=True).",
     )
     pdf.bullet(
-        "UI & Live Status:",
-        "Streamlit dashboard (src/ui/app.py, verified with AppTest and --server.enableAgentApi=true with zero "
-        "console warnings) provides enquiry presets, HITL approve/edit/reject controls, RAG/A2A inspection, "
-        "IMAP verification, and knowledge-base search. Services run on :8001, :8000, and :8501.",
-    )
-    pdf.bullet(
-        "Remaining Live Step:",
-        "Code and evidence artifacts are pushed to github.com/Praphul-Raikar-19/AGENTIC_AI (main, e0a3c55) with "
-        "secrets excluded (.env.example provided). Running live n8n SMTP dispatch and IMAP receipt verification "
-        "requires starting Docker Desktop (docker compose -f n8n/docker-compose.yml up -d), populating Gmail App "
-        "Password credentials in .env, and activating the imported workflow at http://127.0.0.1:5678.",
+        "Docker Architecture & UI (docker-compose.yml):",
+        "Four containers run cleanly (campus_a2a_specialist:8001, campus_helpdesk_backend:8000, "
+        "campus_helpdesk_ui:8501, campus_helpdesk_n8n:5678) with .env kept gitignored and .env.example committed.",
     )
 
     OUT_PDF.parent.mkdir(parents=True, exist_ok=True)

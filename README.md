@@ -144,17 +144,30 @@ Run [`scripts/start_all.ps1`](scripts/start_all.ps1) or launch each service in i
 
 ### Step C: Run Tests & Automated E2E Demo
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -v tests/test_workflow.py
+.\.venv\Scripts\python.exe -m pytest -v tests/
 .\.venv\Scripts\python.exe scripts/run_e2e_demo.py
 ```
+
+### Option 2: Run the Entire Stack in Docker (`docker-compose.yml`)
+Uses [`Dockerfile`](Dockerfile) and [`docker-compose.yml`](docker-compose.yml) to run `a2a-specialist` (`:8001`), `backend` (`:8000`), `streamlit-ui` (`:8501`), and `n8n` (`:5678`) in separate containers:
+1. Ensure Docker Desktop is running and stop any local Python servers occupying ports `8000`, `8001`, or `8501`.
+2. Copy `.env.example` to `.env` and fill your SMTP/IMAP (Gmail App Password or Ethereal test inbox) and LLM settings.
+3. If using your host Windows Ollama from containers, allow host-gateway access (`$env:OLLAMA_HOST="0.0.0.0:11434"`, restart Ollama) — or include the bundled Ollama container with `--profile ollama`.
+4. Build and start all services:
+   ```powershell
+   docker compose up -d --build
+   ```
+5. Open n8n at `http://127.0.0.1:5678`, import [`n8n/campus_helpdesk_workflow.json`](n8n/campus_helpdesk_workflow.json), attach SMTP credentials to the `Send Email (Gmail SMTP)` node, and **Publish/Activate** the workflow.
+6. Open the Streamlit UI at `http://localhost:8501`.
 
 ---
 
 ## 7. Evidence of Execution
 
-Full JSON execution artifacts from the live multi-agent run are stored under [`docs/evidence/`](docs/evidence):
-- **RAG Citations & Temporal Amendment Resolution**: [`1_library_superseded_amendment.json`](docs/evidence/1_library_superseded_amendment.json) (`ENQ-20261208-6F0ACC`, A2A task `a5411e0f-9cf8-4c50-a46a-f92ffc950edf`) — correctly reconciles `Academic_Regulations_Handbook_2025.pdf` vs `Circular_Library_Update_2026_01.pdf` (`Page 1, Sections 1 & 2`: 6 UG books, INR 10/day after 2-day grace) and completes HITL approval.
-- **Unresolved Inter-Office Conflict & Staff Approval**: [`2_exam_circular_conflict.json`](docs/evidence/2_exam_circular_conflict.json) (`ENQ-20261208-E6A27A`, A2A task `10cccb8b-f230-46a6-9ed9-d86875970b20`) — flags unresolved conflict between `COE/2026/03` and `DA/2026/03B`, pauses at `awaiting_human_approval`, and resumes on staff approval.
-- **Exceptional Case Escalation & Staff Rejection**: [`3_attendance_exceptional_reject.json`](docs/evidence/3_attendance_exceptional_reject.json) (`ENQ-20261208-2ACB78`, A2A task `80549237-ae7f-4766-b96e-2fee04ed42ca`) — routes to `escalate_exceptional` for below-threshold attendance (`67%` theory / `74%` lab) under `AC/2026/02` and logs staff rejection (`rejected_logged`).
-- **Missing Evidence Escalation**: [`4_missing_evidence.json`](docs/evidence/4_missing_evidence.json) (`ENQ-20261208-9FF136`, A2A task `3419b219-eba2-401c-ad03-4999a00981bb`) — finds zero supporting documents for hostel pets (`Citations: 0`) and routes to `escalate_conflict_or_missing` (`awaiting_human_approval`) without hallucinating policy rules.
+Full JSON execution traces and n8n webhook JSONL logs from the latest Docker + n8n + IMAP live run are stored under [`docs/evidence/`](docs/evidence):
+- **RAG Citations, Temporal Amendment Resolution & IMAP Verified Email**: [`1_library_superseded_amendment.json`](docs/evidence/1_library_superseded_amendment.json) (`ENQ-20261221-7EAF54`, A2A task `0930fb8a-ed61-486b-8fda-1111fd1d6bc2`, `8562.6 ms`) — reconciles `Academic_Regulations_Handbook_2025.pdf` vs `Circular_Library_Update_2026_01.pdf` (`Page 1, Sections 1 & 2`), completes HITL approval, sends SMTP email via n8n (`<8ec63a79-1724-51f2-ee20-084247026323@ethereal.email>`), and verifies `INBOX` receipt via IMAP (`verified=True`).
+- **Unresolved Inter-Office Conflict, Staff Approval & IMAP Verified Email**: [`2_exam_circular_conflict.json`](docs/evidence/2_exam_circular_conflict.json) (`ENQ-20261221-E8ABE4`, A2A task `ab79eb79-a5fd-47f3-9077-e4372615ef93`, `7311.83 ms`, `6` citations) — flags unresolved conflict between `COE/2026/03` and `DA/2026/03B`, pauses at `awaiting_human_approval`, resumes on Dean Academics approval, sends SMTP email (`<d3ed1e01-f658-5566-ab87-f33da1238b3c@ethereal.email>`), and verifies `INBOX` receipt via IMAP (`uid: "2"`, `verified=True`).
+- **Exceptional Case Escalation & Staff Rejection (Held in n8n)**: [`3_attendance_exceptional_reject.json`](docs/evidence/3_attendance_exceptional_reject.json) (`ENQ-20261221-F06C94`, A2A task `d0d2ddaa-7b6e-4903-8943-1edd19a1ff02`, `10064.8 ms`) — routes to `escalate_exceptional` (`AC/2026/02`, `2` handbook citations), logs staff rejection (`rejected_logged`) in n8n outcomes with `email_sent: false`.
+- **Missing Evidence Escalation**: [`4_missing_evidence.json`](docs/evidence/4_missing_evidence.json) (`ENQ-20261221-74CC0E`, A2A task `dc632742-96c3-46f9-87a9-618298da7ad3`, `124.47 ms`) — returns zero supporting documents (`Citations: 0`), logs intake in n8n, and routes to `escalate_conflict_or_missing` (`awaiting_human_approval`) without hallucinating policy rules.
+- **n8n Intake & Decision Outcome Logs**: [`n8n_intake_log.jsonl`](docs/evidence/n8n_intake_log.jsonl) (`4` webhook intake records) and [`n8n_outcomes_log.jsonl`](docs/evidence/n8n_outcomes_log.jsonl) (`2` `human_approved_dispatch` records with SMTP Message-IDs and `1` `human_rejected_hold` record).
 - **Workflow Architecture Diagram**: [`docs/workflow_diagram.png`](docs/workflow_diagram.png) and [`docs/workflow_diagram.svg`](docs/workflow_diagram.svg).

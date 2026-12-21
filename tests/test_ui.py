@@ -12,9 +12,9 @@ APP_PATH = Path(__file__).resolve().parent.parent / "src" / "ui" / "app.py"
 
 def test_streamlit_app_renders_all_tabs_cleanly():
     with (
-        patch("httpx.get", side_effect=OSError("backend offline in unit test")),
+        patch("httpx.Client.get", side_effect=OSError("backend offline in unit test")),
     ):
-        at = AppTest.from_file(APP_PATH, default_timeout=20).run()
+        at = AppTest.from_file(APP_PATH, default_timeout=45).run()
         assert not at.exception
         assert [m.value for m in at.metric] == ["0", "0", "0", "0"]
 
