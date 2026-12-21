@@ -144,22 +144,27 @@ def test_streamlit_populated_multipage_analytics_and_hitl():
         at = AppTest.from_file(APP_PATH, default_timeout=45).run()
         assert not at.exception
         assert [m.value for m in at.metric] == ["2", "1", "1", "1"]
+        assert len(at.echarts_chart) == 2
+
+        # Switch ambient lighting palette cleanly
+        at.pills(key="lighting_mood").set_value("Solar Amber").run()
+        assert not at.exception
 
         # Switch through conversational chat mode on Enquiry Hub
-        at.segmented_control[0].set_value(":material/chat: Live conversational assistant").run()
+        at.segmented_control(key="enquiry_intake_mode").set_value(":material/chat: Live conversational assistant").run()
         assert not at.exception
 
-        # Analytics page renders 4 ECharts visualizations without pandas
+        # Analytics page renders 6 ECharts visualizations (rings, orbit, bar, radar, line, sunburst)
         at.switch_page("pages/analytics.py").run()
         assert not at.exception
-        assert len(at.echarts_chart) == 4
+        assert len(at.echarts_chart) == 6
 
-        # HITL workbench renders conflict comparator & form
+        # HITL workbench renders circular stepper, conflict comparator & form
         at.switch_page("pages/hitl_review.py").run()
         assert not at.exception
         assert len(at.form_submit_button) == 2
 
-        # Ticket tracker, Email/n8n, Policy Explorer
+        # Ticket tracker, Email/n8n, Policy Explorer (sunburst)
         for page_path in ["pages/ticket_tracker.py", "pages/email_n8n.py", "pages/policy_explorer.py"]:
             at.switch_page(page_path).run()
             assert not at.exception

@@ -14,7 +14,7 @@ from src.ui.shared import (
 
 cases = fetch_enquiries(BACKEND_URL)
 
-with st.container(border=True):
+with st.container(border=True, key="tracker_shell"):
     st.subheader("Ticket tracking & follow-up explorer", icon=":material/track_changes:")
     st.caption(
         "Track every student enquiry from webhook intake to IMAP delivery, inspect full A2A/RAG proof "

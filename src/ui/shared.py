@@ -546,10 +546,13 @@ def render_architecture_dialog() -> None:
 
 @st.dialog("Enquiry lifecycle & audit inspector", width="large", position="right")
 def render_case_drawer(case: dict[str, Any]) -> None:
+    from src.ui.visuals import render_stage_stepper_circles
+
     enq_id = case.get("enquiry_id", "")
     frac, stage_label = case_progress_fraction(case)
     st.markdown(f"### `{enq_id}` &nbsp; {render_status_label(case.get('workflow_status', ''))}")
     st.caption(f"**{case.get('student_name', '')}** · `{case.get('student_email', '')}` · Category `{case.get('category', '')}`")
+    render_stage_stepper_circles(case)
     st.progress(frac, text=stage_label)
 
     st.markdown(f"**Question:** {case.get('query', '')}")

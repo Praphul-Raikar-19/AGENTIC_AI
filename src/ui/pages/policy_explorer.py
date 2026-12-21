@@ -12,20 +12,30 @@ from src.ui.shared import (
     fetch_document_chunks,
     fetch_documents,
 )
+from src.ui.visuals import build_policy_sunburst_echarts
 
-with st.container(border=True):
-    st.subheader("Circular governance & conflict resolution matrix", icon=":material/rule:")
+with st.container(border=True, key="policy_matrix_card"):
+    st.subheader("Circular governance & layered sunburst map", icon=":material/rule:")
     st.caption(
         "The A2A Policy Specialist cross-checks issuing authorities and effective dates to separate "
         "chronological amendments from unresolved inter-office conflicts."
     )
-    st.dataframe(
-        POLICY_GOVERNANCE_ROWS,
-        hide_index=True,
-        alt="Northbridge college policy corpus governance table showing document codes, issuing offices, effective dates, and supersession or conflict links",
-    )
+    pm_left, pm_right = st.columns([1.45, 1.0], gap="medium")
+    with pm_left:
+        st.dataframe(
+            POLICY_GOVERNANCE_ROWS,
+            hide_index=True,
+            alt="Northbridge college policy corpus governance table showing document codes, issuing offices, effective dates, and supersession or conflict links",
+        )
+    with pm_right:
+        st.echarts_chart(
+            build_policy_sunburst_echarts(),
+            height=290,
+            key="policy_sunburst_chart",
+            alt="Multi-ring sunburst of college authorities, handbooks, amendments, and conflicts",
+        )
 
-with st.container(border=True):
+with st.container(border=True, key="policy_reader_card"):
     with st.container(horizontal=True, vertical_alignment="center"):
         with st.container(gap=None):
             st.subheader("Interactive policy document reader & index", icon=":material/menu_book:")
@@ -91,7 +101,7 @@ with st.container(border=True):
     else:
         st.info("Connect the backend to load indexed campus documents.", title="Document catalog unavailable")
 
-with st.container(border=True):
+with st.container(border=True, key="rag_playground_card"):
     st.subheader("Hybrid RAG playground (Dense Cosine + BM25 RRF)", icon=":material/search:")
     st.caption(
         "Test retrieval precision directly and adjust the relevance cutoff (`0.45` default used to guard against missing-evidence hallucination)."

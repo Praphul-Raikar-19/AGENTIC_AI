@@ -1,4 +1,4 @@
-"""Enquiry Hub: guided preset intake form and conversational AI helpdesk assistant."""
+"""Enquiry Hub: layered orbital visuals, preset scenario cards, and live AI chat assistant."""
 
 from __future__ import annotations
 
@@ -8,32 +8,63 @@ import uuid
 import streamlit as st
 
 from src.ui.shared import (
+    BACKEND_URL,
     DEFAULT_TEST_EMAIL,
     PRESET_ENQUIRIES,
     case_progress_fraction,
     clear_cached_views,
     export_case_markdown,
+    extract_case_metrics,
+    fetch_enquiries,
     fetch_health,
     render_architecture_dialog,
     render_status_label,
     submit_enquiry_request,
 )
+from src.ui.visuals import (
+    build_circular_topology_echarts,
+    build_multi_ring_gauge_echarts,
+    render_stage_stepper_circles,
+)
 
-health = fetch_health()
+health = fetch_health(BACKEND_URL)
+cases = fetch_enquiries(BACKEND_URL)
+metrics = extract_case_metrics(cases)
 n8n_up = bool(health.get("n8n_healthy"))
 
-with st.container(border=True):
+with st.container(border=True, key="intake_shell"):
     with st.container(horizontal=True, vertical_alignment="center"):
         with st.container(gap=None):
-            st.markdown("### Student Enquiry Management & Multi-Agent Intake")
+            st.markdown("### Student Enquiry Portal & Live Multi-Agent Orbit")
             st.caption(
-                "Choose a ready test scenario pill or converse naturally. Every query runs through "
-                "CrewAI Enquiry, Hybrid RAG, separate-process A2A Policy Specialist (:8001), "
-                "circular conflict detection, Response Reviewer, and n8n webhooks."
+                "Pick a glowing scenario preset chip or switch to live conversational AI chat. "
+                "Every query runs across CrewAI, Hybrid RAG, A2A (:8001), LangGraph HITL & n8n."
             )
         with st.container(horizontal=True, horizontal_alignment="right", width="content"):
-            if st.button("Architecture flow", icon=":material/account_tree:", type="tertiary"):
+            show_orbit = st.toggle("Show orbital visuals", value=True, key="toggle_hub_orbit")
+            if st.button("Diagram", icon=":material/account_tree:", type="tertiary"):
                 render_architecture_dialog()
+
+    if show_orbit:
+        g_col1, g_col2 = st.columns([1.25, 1.0], gap="medium")
+        with g_col1:
+            with st.container(border=True):
+                st.markdown("**:blue[:material/hub:] Circular Multi-Agent Topology**")
+                st.echarts_chart(
+                    build_circular_topology_echarts(health, metrics),
+                    height=265,
+                    key="hub_orbit_graph",
+                    alt="Circular orbital graph connecting Student Portal, n8n Intake, CrewAI Enquiry, Hybrid RAG, A2A Specialist, LangGraph HITL, and Gmail IMAP",
+                )
+        with g_col2:
+            with st.container(border=True):
+                st.markdown("**:orange[:material/donut_large:] Concentric Health Rings**")
+                st.echarts_chart(
+                    build_multi_ring_gauge_echarts(metrics),
+                    height=265,
+                    key="hub_ring_gauges",
+                    alt="Concentric three-ring gauge chart showing HITL approval percentage, IMAP verified percentage, and safety guard percentage",
+                )
 
     intake_mode = st.segmented_control(
         "Choose intake experience",
@@ -44,7 +75,7 @@ with st.container(border=True):
     )
 
 if intake_mode == ":material/assignment: Guided enquiry portal":
-    with st.container(border=True):
+    with st.container(border=True, key="kpi_wall"):
         st.markdown("**Quick scenario presets** · :orange-badge[1-click load]")
         preset_labels = ["Custom enquiry"] + list(PRESET_ENQUIRIES.keys())
         preset_choice = st.pills(
@@ -136,7 +167,7 @@ if intake_mode == ":material/assignment: Guided enquiry portal":
 
     last_sub = st.session_state.get("last_submission")
     if isinstance(last_sub, dict) and last_sub.get("enquiry_id"):
-        with st.container(border=True):
+        with st.container(border=True, key="result_shell"):
             frac, stage_label = case_progress_fraction(last_sub)
             with st.container(horizontal=True, vertical_alignment="center"):
                 with st.container(gap=None):
@@ -152,6 +183,7 @@ if intake_mode == ":material/assignment: Guided enquiry portal":
                         st.session_state["selected_enquiry_id"] = last_sub["enquiry_id"]
                         st.switch_page("pages/hitl_review.py")
 
+            render_stage_stepper_circles(last_sub)
             st.progress(frac, text=stage_label)
             if last_sub.get("escalation_reasons"):
                 st.warning(
@@ -201,12 +233,13 @@ if intake_mode == ":material/assignment: Guided enquiry portal":
                 )
 
 else:
-    # Live conversational student assistant powered by the real multi-agent stack
-    with st.container(border=True):
+    with st.container(border=True, key="chat_shell"):
         with st.container(horizontal=True, vertical_alignment="center"):
             with st.container(gap=None):
                 st.subheader("Interactive Campus Policy Assistant", icon=":material/smart_toy:")
-                st.caption("Ask questions conversationally — each reply runs the full CrewAI + A2A + RAG pipeline and queues an auditable ticket.")
+                st.caption(
+                    "Ask questions conversationally — each reply runs CrewAI + A2A + RAG and queues an auditable ticket."
+                )
             chat_email = st.text_input(
                 "Student email for chat tickets",
                 value=DEFAULT_TEST_EMAIL,

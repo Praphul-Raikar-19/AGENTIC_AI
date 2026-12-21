@@ -1,4 +1,4 @@
-"""Executive Analytics Dashboard: ECharts category, outcome, latency, and governance telemetry."""
+"""Executive Analytics Dashboard: concentric rings, circular orbit, sunburst, radar, and trends."""
 
 from __future__ import annotations
 
@@ -9,8 +9,16 @@ from src.ui.shared import (
     export_cases_csv,
     extract_case_metrics,
     fetch_enquiries,
+    fetch_health,
+)
+from src.ui.visuals import (
+    build_circular_topology_echarts,
+    build_multi_ring_gauge_echarts,
+    build_policy_sunburst_echarts,
+    build_radar_health_echarts,
 )
 
+health = fetch_health(BACKEND_URL)
 cases = fetch_enquiries(BACKEND_URL)
 metrics = extract_case_metrics(cases)
 
@@ -50,18 +58,39 @@ with st.grid(4, gap="medium"):
         help="Confirmed physical email deliveries in INBOX plus zero-hallucination safety escalations.",
     )
 
+# Row 1: Concentric Gauges + Circular Orbital Network
+row1_c1, row1_c2 = st.columns(2, gap="medium")
+with row1_c1:
+    with st.container(border=True, key="analytics_rings"):
+        st.subheader("Concentric KPI & SLA ring gauges", icon=":material/donut_large:")
+        st.echarts_chart(
+            build_multi_ring_gauge_echarts(metrics),
+            height=315,
+            key="analytics_chart_rings",
+            alt="Concentric three-ring gauge chart showing HITL approval percentage, IMAP verified mail percentage, and safety guard rate",
+        )
+
+with row1_c2:
+    with st.container(border=True, key="analytics_orbit"):
+        st.subheader("Circular agent & tool orbit network", icon=":material/hub:")
+        st.echarts_chart(
+            build_circular_topology_echarts(health, metrics),
+            height=315,
+            key="analytics_chart_orbit",
+            alt="Interactive circular graph connecting Student Portal, n8n Intake, CrewAI Enquiry, Hybrid RAG, A2A Specialist, LangGraph HITL, and Gmail IMAP",
+        )
+
 if not cases:
     st.info(
-        "Analytics charts populate automatically as enquiries flow through n8n, A2A, and HITL.",
+        "Detailed category trends and latency series populate once enquiries are processed.",
         title="Waiting for enquiry telemetry",
         icon=":material/analytics:",
     )
 else:
-    col1, col2 = st.columns(2, gap="medium")
-
-    with col1:
+    row2_c1, row2_c2 = st.columns(2, gap="medium")
+    with row2_c1:
         with st.container(border=True):
-            st.subheader("Enquiries by category & routing", icon=":material/bar_chart:")
+            st.subheader("Enquiries by category & escalation split", icon=":material/bar_chart:")
             cat_names = list(metrics["category_counts"].keys())
             verified_vals = [metrics["category_counts"][k]["verified"] for k in cat_names]
             escalated_vals = [metrics["category_counts"][k]["escalated"] for k in cat_names]
@@ -82,40 +111,18 @@ else:
                 alt="Stacked bar chart comparing standard verified versus escalated enquiries across campus categories",
             )
 
-    with col2:
-        with st.container(border=True):
-            st.subheader("Workflow outcome breakdown", icon=":material/donut_large:")
-            pie_items = [
-                {"name": "Approved & Dispatched", "value": metrics["approved"]},
-                {"name": "Awaiting Staff Review", "value": metrics["pending"]},
-                {"name": "Rejected & Held", "value": metrics["rejected"]},
-                {"name": "Dispatch Failed", "value": metrics["failed"]},
-            ]
-            pie_data = [item for item in pie_items if item["value"] > 0]
+    with row2_c2:
+        with st.container(border=True, key="analytics_radar"):
+            st.subheader("Multi-layer MAS governance radar", icon=":material/radar:")
             st.echarts_chart(
-                {
-                    "tooltip": {"trigger": "item", "formatter": "{b}: {c} ({d}%)"},
-                    "legend": {"bottom": 0},
-                    "series": [
-                        {
-                            "name": "Workflow Status",
-                            "type": "pie",
-                            "radius": ["44%", "74%"],
-                            "center": ["50%", "45%"],
-                            "itemStyle": {"borderRadius": 6, "borderWidth": 2},
-                            "label": {"formatter": "{b}: {c}"},
-                            "data": pie_data,
-                        }
-                    ],
-                },
+                build_radar_health_echarts(metrics),
                 height=310,
-                key="chart_outcomes",
-                alt="Donut chart of enquiries by workflow outcome status across approved, pending, rejected, and failed states",
+                key="analytics_chart_radar",
+                alt="Circular radar chart evaluating RAG grounding, conflict safety, A2A speed, n8n automation, and IMAP verification",
             )
 
-    col3, col4 = st.columns(2, gap="medium")
-
-    with col3:
+    row3_c1, row3_c2 = st.columns(2, gap="medium")
+    with row3_c1:
         with st.container(border=True):
             st.subheader("A2A Policy Specialist response latency (ms)", icon=":material/speed:")
             pts = metrics["latency_points"]
@@ -134,7 +141,7 @@ else:
                             "type": "line",
                             "smooth": True,
                             "data": y_lat,
-                            "areaStyle": {"opacity": 0.18},
+                            "areaStyle": {"opacity": 0.22},
                             "markLine": {
                                 "data": [{"type": "average", "name": "Avg"}],
                                 "label": {"formatter": "Avg: {c} ms"},
@@ -147,40 +154,23 @@ else:
                 alt="Line and area trend chart showing A2A Policy Specialist round-trip latency in milliseconds per enquiry",
             )
 
-    with col4:
-        with st.container(border=True):
-            st.subheader("Governance safety & escalation triggers", icon=":material/shield:")
-            gov_cats = ["Resolved Amendments", "Unresolved Conflicts", "Missing Evidence Halts", "IMAP INBOX Verified"]
-            gov_vals = [
-                metrics["conflicts_resolved"],
-                metrics["conflicts_unresolved"],
-                metrics["missing_evidence"],
-                metrics["imap_verified"],
-            ]
+    with row3_c2:
+        with st.container(border=True, key="analytics_sunburst"):
+            st.subheader("Policy corpus & conflict sunburst layers", icon=":material/workspaces:")
             st.echarts_chart(
-                {
-                    "tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}},
-                    "grid": {"left": "4%", "right": "8%", "bottom": "8%", "containLabel": True},
-                    "xAxis": {"type": "value", "minInterval": 1},
-                    "yAxis": {"type": "category", "data": gov_cats},
-                    "series": [
-                        {
-                            "type": "bar",
-                            "data": gov_vals,
-                            "label": {"show": True, "position": "right"},
-                        }
-                    ],
-                },
+                build_policy_sunburst_echarts(),
                 height=310,
-                key="chart_governance",
-                alt="Horizontal bar chart summarizing resolved circular amendments, unresolved conflicts, missing evidence escalations, and IMAP verified emails",
+                key="analytics_chart_sunburst",
+                alt="Interactive multi-ring sunburst showing issuing campus offices and linked policy handbooks and circulars",
             )
 
     with st.container(border=True):
         with st.container(horizontal=True, vertical_alignment="center"):
             with st.container(gap=None):
                 st.markdown("**Project Evaluation Export**")
-                st.caption("Download the complete multi-agent enquiry, citation, A2A latency, and IMAP dataset for final review.")
+                st.caption(
+                    "Download the complete multi-agent enquiry, citation, A2A latency, and IMAP dataset for final review."
+                )
             st.download_button(
                 "Download full telemetry CSV",
                 data=export_cases_csv(cases),

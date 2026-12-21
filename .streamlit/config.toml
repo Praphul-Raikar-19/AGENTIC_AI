@@ -1,8 +1,9 @@
-# Campus Helpdesk MAS - Dual-mode Education SaaS & BI Theme
-# Inspired by modern SaaS education enquiry systems: deep navy/blue primary, warm orange
-# accents for escalations/highlights, high-contrast surfaces, and crisp typography.
+# Campus Helpdesk MAS - Radiant Light Studio Theme ("Better Lights")
+# Locked bright light theme so windows/browser dark mode never turns the app into flat dark boxes.
+# Combines high-contrast cobalt blues, warm orange highlights, luminous soft-ice surfaces, and pill buttons.
 
 [theme]
+base = "light"
 font = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
 headingFont = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
 codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
@@ -11,44 +12,40 @@ baseFontWeight = 400
 codeFontSize = "13px"
 headingFontSizes = ["28px", "21px", "17px", "15px", "14px", "12px"]
 headingFontWeights = [700, 700, 600, 600, 500, 500]
-metricValueFontSize = "1.85rem"
+metricValueFontSize = "1.95rem"
 metricValueFontWeight = 700
-baseRadius = "0.75rem"
-buttonRadius = "0.6rem"
+baseRadius = "1rem"
+buttonRadius = "9999px"
 showWidgetBorder = true
 showSidebarBorder = true
 linkUnderline = false
-paddingTop = "0.85rem"
+paddingTop = "0.75rem"
 paddingBottom = "2.5rem"
 
-[theme.sidebar]
-paddingTop = "0.85rem"
-paddingBottom = "1.5rem"
-
-[theme.light]
 primaryColor = "#1D4ED8"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F4F7FC"
-codeBackgroundColor = "#F1F5FB"
+backgroundColor = "#F4F7FF"
+secondaryBackgroundColor = "#FFFFFF"
+codeBackgroundColor = "#EEF3FF"
 textColor = "#0F172A"
 linkColor = "#1D4ED8"
-borderColor = "#DBE4F0"
+borderColor = "#D7E2F4"
 codeTextColor = "#1E293B"
-blueColor = "#1D4ED8"
+blueColor = "#2563EB"
 greenColor = "#059669"
-yellowColor = "#CA8A04"
+yellowColor = "#D97706"
 orangeColor = "#EA580C"
 redColor = "#DC2626"
-violetColor = "#6D28D9"
+violetColor = "#7C3AED"
 grayColor = "#64748B"
+
 chartCategoricalColors = [
-    "#1D4ED8",
-    "#EA580C",
-    "#059669",
-    "#6D28D9",
-    "#0284C7",
-    "#DC2626",
-    "#CA8A04",
+    "#2563EB",
+    "#F97316",
+    "#10B981",
+    "#7C3AED",
+    "#06B6D4",
+    "#EC4899",
+    "#F59E0B",
     "#64748B",
 ]
 chartSequentialColors = [
@@ -63,66 +60,17 @@ chartSequentialColors = [
     "#1E40AF",
     "#1E3A8A",
 ]
-dataframeBorderColor = "#DBE4F0"
-dataframeHeaderBackgroundColor = "#EFF4FB"
-dataframeHeaderTextColor = "#1E293B"
+dataframeBorderColor = "#D7E2F4"
+dataframeHeaderBackgroundColor = "#EBF2FF"
+dataframeHeaderTextColor = "#0F172A"
 
-[theme.dark]
-primaryColor = "#3B82F6"
-backgroundColor = "#0B1120"
-secondaryBackgroundColor = "#131C31"
-codeBackgroundColor = "#162038"
-textColor = "#F1F5F9"
-linkColor = "#93C5FD"
-borderColor = "#24324D"
-codeTextColor = "#E2E8F0"
-blueColor = "#60A5FA"
-greenColor = "#34D399"
-yellowColor = "#FACC15"
-orangeColor = "#FB923C"
-redColor = "#F87171"
-violetColor = "#A78BFA"
-grayColor = "#94A3B8"
-chartCategoricalColors = [
-    "#60A5FA",
-    "#FB923C",
-    "#34D399",
-    "#A78BFA",
-    "#38BDF8",
-    "#F87171",
-    "#FACC15",
-    "#94A3B8",
-]
-chartSequentialColors = [
-    "#172554",
-    "#1E3A8A",
-    "#1E40AF",
-    "#1D4ED8",
-    "#2563EB",
-    "#3B82F6",
-    "#60A5FA",
-    "#93C5FD",
-    "#BFDBFE",
-    "#DBEAFE",
-]
-dataframeBorderColor = "#24324D"
-dataframeHeaderBackgroundColor = "#162038"
-dataframeHeaderTextColor = "#E2E8F0"
-
-[theme.light.sidebar]
-backgroundColor = "#F7FAFF"
-secondaryBackgroundColor = "#EBF2FD"
-codeBackgroundColor = "#EBF2FD"
+[theme.sidebar]
+paddingTop = "0.75rem"
+paddingBottom = "1.5rem"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0F5FF"
+codeBackgroundColor = "#F0F5FF"
 textColor = "#0F172A"
-borderColor = "#DBE4F0"
+borderColor = "#D7E2F4"
 primaryColor = "#1D4ED8"
 linkColor = "#1D4ED8"
-
-[theme.dark.sidebar]
-backgroundColor = "#080D1A"
-secondaryBackgroundColor = "#111A2E"
-codeBackgroundColor = "#111A2E"
-textColor = "#F1F5F9"
-borderColor = "#24324D"
-primaryColor = "#3B82F6"
-linkColor = "#93C5FD"

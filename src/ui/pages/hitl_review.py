@@ -76,17 +76,20 @@ else:
             index=default_idx,
             key="hitl_case_select",
         )
+        from src.ui.visuals import render_stage_stepper_circles
+
         chosen_id = options[chosen_label]
         st.session_state["selected_enquiry_id"] = chosen_id
         case = next((c for c in cases if c["enquiry_id"] == chosen_id), filtered[0])
 
         frac, stage_label = case_progress_fraction(case)
+        render_stage_stepper_circles(case)
         st.progress(frac, text=stage_label)
 
         left_col, right_col = st.columns([1.18, 1.0], gap="medium")
 
         with left_col:
-            with st.container(border=True):
+            with st.container(border=True, key="hitl_left"):
                 with st.container(horizontal=True, vertical_alignment="center"):
                     with st.container(gap=None):
                         st.subheader(f"Case `{case['enquiry_id']}`", icon=":material/assignment_ind:")
@@ -223,7 +226,7 @@ else:
                                 st.error(f"Decision submission failed: {exc}", title="HITL error")
 
         with right_col:
-            with st.container(border=True):
+            with st.container(border=True, key="hitl_right"):
                 st.subheader("RAG grounding & cited passages", icon=":material/menu_book:")
                 passages = case.get("retrieved_passages") or []
                 if passages:

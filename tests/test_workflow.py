@@ -115,7 +115,9 @@ def test_conflict_detector_resolves_temporal_library_amendment():
     assert flags["conflicts"][0].conflict_type == "superseded_amendment"
 
 
-def test_langgraph_hitl_pause_and_approve_reject_routing():
+def test_langgraph_hitl_pause_and_approve_reject_routing(tmp_path):
+    import sqlite3
+    from langgraph.checkpoint.sqlite import SqliteSaver
     from src.a2a_client.client import A2AExchangeRecord
     from src.graph import workflow
 
@@ -172,7 +174,15 @@ def test_langgraph_hitl_pause_and_approve_reject_routing():
         "raw_agent_output": "{}",
     }
 
+    orig_checkpointer = workflow._CHECKPOINTER
+    orig_graph = workflow._GRAPH
+    test_conn = sqlite3.connect(str(tmp_path / "test_checkpoints.sqlite"), check_same_thread=False)
+    workflow._CHECKPOINTER = SqliteSaver(test_conn)
+    workflow._GRAPH = workflow.build_campus_graph()
+    test_cases_db = tmp_path / "test_cases.sqlite"
+
     with (
+        patch("src.graph.store._cases_db_path", return_value=test_cases_db),
         patch("src.graph.workflow.run_enquiry_agent", return_value=fake_enquiry),
         patch("src.graph.workflow.consult_policy_specialist_a2a", return_value=(fake_specialist, fake_exchange)),
         patch("src.graph.workflow.run_response_reviewer_agent", return_value=fake_review),
@@ -213,10 +223,6 @@ def test_langgraph_hitl_pause_and_approve_reject_routing():
             assert rejected["workflow_status"] == "rejected_logged"
             assert rejected["human_decision"] == "rejected"
         finally:
-            import sqlite3
-            from src.graph.store import _cases_db_path
-
-            conn = sqlite3.connect(str(_cases_db_path()))
-            conn.execute("DELETE FROM campus_cases WHERE enquiry_id IN ('ENQ-TEST-APPROVE', 'ENQ-TEST-REJECT')")
-            conn.commit()
-            conn.close()
+            workflow._CHECKPOINTER = orig_checkpointer
+            workflow._GRAPH = orig_graph
+            test_conn.close()

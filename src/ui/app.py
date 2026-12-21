@@ -22,6 +22,11 @@ from src.ui.shared import (
     render_architecture_dialog,
     settings,
 )
+from src.ui.visuals import (
+    LIGHTING_MOODS,
+    inject_luminous_layer_styles,
+    render_hero_banner,
+)
 
 st.set_page_config(
     page_icon=":material/school:",
@@ -36,6 +41,8 @@ if "preset_choice" not in st.session_state:
     st.session_state["preset_choice"] = "Custom enquiry"
 if "chat_messages" not in st.session_state:
     st.session_state["chat_messages"] = []
+if "lighting_mood" not in st.session_state:
+    st.session_state["lighting_mood"] = "Aurora Blue"
 
 pages = [
     st.Page(
@@ -61,7 +68,7 @@ pages = [
         "pages/analytics.py",
         title="Analytics",
         icon=":material/analytics:",
-        help="Interactive Apache ECharts metrics for categories, outcomes, A2A latency, and conflict governance.",
+        help="Interactive Apache ECharts circular rings, sunburst, radar, and telemetry metrics.",
     ),
     st.Page(
         "pages/email_n8n.py",
@@ -92,6 +99,12 @@ smtp_is_sandbox = bool(health.get("smtp_is_sandbox", "ethereal.email" in smtp_ho
 with st.sidebar:
     st.markdown("### Northbridge Campus MAS")
     st.caption("CrewAI · LangGraph HITL · A2A · Hybrid RAG · n8n")
+
+    mood = st.pills(
+        "Ambient lighting palette",
+        list(LIGHTING_MOODS.keys()),
+        key="lighting_mood",
+    )
 
     smtp_label = (
         ":orange-badge[Ethereal sandbox]"
@@ -128,10 +141,15 @@ with st.sidebar:
         width="stretch",
     )
 
-# Shared executive header + 4 sparkline KPI cards
-st.title(current_page.title, icon=current_page.icon, anchor=False)
-st.caption(
-    "Northbridge Institute of Technology · Multi-Agent Enquiry Management, Policy Conflict Adjudication & n8n Gmail Automation"
+inject_luminous_layer_styles(mood)
+
+render_hero_banner(
+    current_page.title,
+    "Northbridge Institute of Technology · Multi-Agent Student Enquiry Management, "
+    "Circular Conflict Resolution, Interactive Analytics & Automated Gmail Dispatch",
+    health=health,
+    metrics=metrics,
+    mood_name=mood,
 )
 
 if not backend_up:
@@ -146,36 +164,37 @@ elif smtp_is_sandbox:
         title="Sandbox email mode active",
     )
 
-with st.grid(4, gap="medium"):
-    st.metric(
-        "Total enquiries",
-        metrics["total"],
-        delta=f"{metrics['imap_verified']} IMAP verified" if metrics["total"] else None,
-        chart_data=metrics["spark_total"] or None,
-        chart_type="bar",
-        border=True,
-        height="stretch",
-    )
-    st.metric(
-        "Pending staff review",
-        metrics["pending"],
-        delta="Needs HITL action" if metrics["pending"] else None,
-        border=True,
-        height="stretch",
-    )
-    st.metric(
-        "Approved & dispatched",
-        metrics["approved"],
-        delta=f"{metrics['approval_rate']}% approval rate" if metrics["decided"] else None,
-        border=True,
-        height="stretch",
-    )
-    st.metric(
-        "Unresolved conflicts",
-        metrics["conflicts_unresolved"],
-        delta=f"{metrics['conflicts_resolved']} resolved by date" if metrics["conflicts_resolved"] else None,
-        border=True,
-        height="stretch",
-    )
+with st.container(key="hero_metric_row"):
+    with st.grid(4, gap="medium"):
+        st.metric(
+            "Total enquiries",
+            metrics["total"],
+            delta=f"{metrics['imap_verified']} IMAP verified" if metrics["total"] else None,
+            chart_data=metrics["spark_total"] or None,
+            chart_type="bar",
+            border=True,
+            height="stretch",
+        )
+        st.metric(
+            "Pending staff review",
+            metrics["pending"],
+            delta="Needs HITL action" if metrics["pending"] else None,
+            border=True,
+            height="stretch",
+        )
+        st.metric(
+            "Approved & dispatched",
+            metrics["approved"],
+            delta=f"{metrics['approval_rate']}% approval rate" if metrics["decided"] else None,
+            border=True,
+            height="stretch",
+        )
+        st.metric(
+            "Unresolved conflicts",
+            metrics["conflicts_unresolved"],
+            delta=f"{metrics['conflicts_resolved']} resolved by date" if metrics["conflicts_resolved"] else None,
+            border=True,
+            height="stretch",
+        )
 
 current_page.run()

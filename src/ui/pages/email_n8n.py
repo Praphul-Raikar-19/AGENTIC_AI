@@ -21,33 +21,34 @@ cases = fetch_enquiries(BACKEND_URL)
 logs = fetch_n8n_logs(BACKEND_URL)
 
 # Integration control strip
-with st.grid(3, gap="medium"):
-    with st.container(border=True, height="stretch"):
-        st.markdown("**:blue[:material/webhook:] n8n Workflow Engine**")
-        n8n_up = bool(health.get("n8n_healthy"))
-        st.markdown(":green-badge[Online · :5678]" if n8n_up else ":red-badge[Offline]")
-        st.caption("Handles `POST /webhook/campus-enquiry` intake & `POST /webhook/campus-decision` email routing.")
-        st.space("stretch")
-        st.link_button("Open n8n editor", N8N_UI_URL, icon=":material/open_in_new:", width="stretch")
+with st.container(key="n8n_tools_grid"):
+    with st.grid(3, gap="medium"):
+        with st.container(border=True, height="stretch"):
+            st.markdown("**:blue[:material/webhook:] n8n Workflow Engine**")
+            n8n_up = bool(health.get("n8n_healthy"))
+            st.markdown(":green-badge[Online · :5678]" if n8n_up else ":red-badge[Offline]")
+            st.caption("Handles `POST /webhook/campus-enquiry` intake & `POST /webhook/campus-decision` email routing.")
+            st.space("stretch")
+            st.link_button("Open n8n editor", N8N_UI_URL, icon=":material/open_in_new:", width="stretch")
 
-    with st.container(border=True, height="stretch"):
-        st.markdown("**:orange[:material/outgoing_mail:] Outbound SMTP Transport**")
-        smtp_host = health.get("smtp_host", "unconfigured")
-        smtp_user = health.get("smtp_user", "unset")
-        is_sandbox = bool(health.get("smtp_is_sandbox"))
-        st.markdown(
-            ":orange-badge[Ethereal Sandbox]"
-            if is_sandbox
-            else (":green-badge[Gmail SMTP Live]" if health.get("smtp_configured") else ":red-badge[Unconfigured]")
-        )
-        st.caption(f"Host: `{smtp_host}`  \nSender: `{smtp_user}`")
+        with st.container(border=True, height="stretch"):
+            st.markdown("**:orange[:material/outgoing_mail:] Outbound SMTP Transport**")
+            smtp_host = health.get("smtp_host", "unconfigured")
+            smtp_user = health.get("smtp_user", "unset")
+            is_sandbox = bool(health.get("smtp_is_sandbox"))
+            st.markdown(
+                ":orange-badge[Ethereal Sandbox]"
+                if is_sandbox
+                else (":green-badge[Gmail SMTP Live]" if health.get("smtp_configured") else ":red-badge[Unconfigured]")
+            )
+            st.caption(f"Host: `{smtp_host}`  \nSender: `{smtp_user}`")
 
-    with st.container(border=True, height="stretch"):
-        st.markdown("**:green[:material/mark_email_read:] IMAP Receipt Proof (`:993`)**")
-        verified_count = sum(1 for c in cases if (c.get("email_verification") or {}).get("verified"))
-        dispatched_count = sum(1 for c in cases if c.get("workflow_status") == "approved_dispatched")
-        st.markdown(f":blue-badge[{verified_count} / {dispatched_count} verified in INBOX]")
-        st.caption("Connects via `imaplib.IMAP4_SSL` directly to confirm physical mail arrival beyond node logs.")
+        with st.container(border=True, height="stretch"):
+            st.markdown("**:green[:material/mark_email_read:] IMAP Receipt Proof (`:993`)**")
+            verified_count = sum(1 for c in cases if (c.get("email_verification") or {}).get("verified"))
+            dispatched_count = sum(1 for c in cases if c.get("workflow_status") == "approved_dispatched")
+            st.markdown(f":blue-badge[{verified_count} / {dispatched_count} verified in INBOX]")
+            st.caption("Connects via `imaplib.IMAP4_SSL` directly to confirm physical mail arrival beyond node logs.")
 
 with st.container(border=True):
     st.subheader("Verify real mailbox receipt (IMAP SSL)", icon=":material/mark_email_read:")
