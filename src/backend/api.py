@@ -189,14 +189,32 @@ def get_documents() -> list[dict[str, Any]]:
     return CampusRetriever().list_documents()
 
 
+@app.get("/api/documents/{source}/chunks")
+def get_document_chunks(source: str) -> list[dict[str, Any]]:
+    """Return ordered page/section chunks for a verified policy document."""
+    idx_file = chunks_index_path()
+    if not idx_file.exists():
+        raise HTTPException(status_code=404, detail="Chunk index not initialized.")
+    chunks = json.loads(idx_file.read_text(encoding="utf-8"))
+    matched = [c for c in chunks if c.get("source") == source]
+    if not matched:
+        raise HTTPException(status_code=404, detail=f"Document '{source}' not found in index.")
+    matched.sort(key=lambda item: (int(item.get("page", 0)), str(item.get("chunk_id", ""))))
+    return matched
+
+
 @app.post("/api/documents/reindex")
 def reindex_documents() -> dict[str, Any]:
     return ingest_documents(force_rebuild=True)
 
 
 @app.get("/api/rag/search")
-def search_rag(q: str = Query(..., min_length=2), top_k: int = Query(default=6, ge=1, le=12)) -> list[dict[str, Any]]:
-    passages = CampusRetriever().retrieve(q, top_k=top_k, min_score=0.35)
+def search_rag(
+    q: str = Query(..., min_length=2),
+    top_k: int = Query(default=6, ge=1, le=12),
+    min_score: float = Query(default=0.35, ge=0.0, le=1.0),
+) -> list[dict[str, Any]]:
+    passages = CampusRetriever().retrieve(q, top_k=top_k, min_score=min_score)
     return [p.model_dump() for p in passages]
 
 

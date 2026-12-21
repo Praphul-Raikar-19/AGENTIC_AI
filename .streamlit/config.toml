@@ -1,21 +1,128 @@
+# Campus Helpdesk MAS - Dual-mode Education SaaS & BI Theme
+# Inspired by modern SaaS education enquiry systems: deep navy/blue primary, warm orange
+# accents for escalations/highlights, high-contrast surfaces, and crisp typography.
+
 [theme]
-primaryColor = "#1D4ED8"
-baseRadius = "0.5rem"
-paddingTop = "1rem"
-paddingBottom = "2rem"
+font = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+headingFont = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+baseFontSize = 14
+baseFontWeight = 400
+codeFontSize = "13px"
+headingFontSizes = ["28px", "21px", "17px", "15px", "14px", "12px"]
+headingFontWeights = [700, 700, 600, 600, 500, 500]
+metricValueFontSize = "1.85rem"
+metricValueFontWeight = 700
+baseRadius = "0.75rem"
+buttonRadius = "0.6rem"
 showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = false
+paddingTop = "0.85rem"
+paddingBottom = "2.5rem"
+
+[theme.sidebar]
+paddingTop = "0.85rem"
+paddingBottom = "1.5rem"
 
 [theme.light]
+primaryColor = "#1D4ED8"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#F4F7FC"
+codeBackgroundColor = "#F1F5FB"
 textColor = "#0F172A"
-borderColor = "#CBD5E1"
 linkColor = "#1D4ED8"
+borderColor = "#DBE4F0"
+codeTextColor = "#1E293B"
+blueColor = "#1D4ED8"
+greenColor = "#059669"
+yellowColor = "#CA8A04"
+orangeColor = "#EA580C"
+redColor = "#DC2626"
+violetColor = "#6D28D9"
+grayColor = "#64748B"
+chartCategoricalColors = [
+    "#1D4ED8",
+    "#EA580C",
+    "#059669",
+    "#6D28D9",
+    "#0284C7",
+    "#DC2626",
+    "#CA8A04",
+    "#64748B",
+]
+chartSequentialColors = [
+    "#EFF6FF",
+    "#DBEAFE",
+    "#BFDBFE",
+    "#93C5FD",
+    "#60A5FA",
+    "#3B82F6",
+    "#2563EB",
+    "#1D4ED8",
+    "#1E40AF",
+    "#1E3A8A",
+]
+dataframeBorderColor = "#DBE4F0"
+dataframeHeaderBackgroundColor = "#EFF4FB"
+dataframeHeaderTextColor = "#1E293B"
 
 [theme.dark]
 primaryColor = "#3B82F6"
-backgroundColor = "#0B1220"
-secondaryBackgroundColor = "#111827"
+backgroundColor = "#0B1120"
+secondaryBackgroundColor = "#131C31"
+codeBackgroundColor = "#162038"
 textColor = "#F1F5F9"
-borderColor = "#334155"
+linkColor = "#93C5FD"
+borderColor = "#24324D"
+codeTextColor = "#E2E8F0"
+blueColor = "#60A5FA"
+greenColor = "#34D399"
+yellowColor = "#FACC15"
+orangeColor = "#FB923C"
+redColor = "#F87171"
+violetColor = "#A78BFA"
+grayColor = "#94A3B8"
+chartCategoricalColors = [
+    "#60A5FA",
+    "#FB923C",
+    "#34D399",
+    "#A78BFA",
+    "#38BDF8",
+    "#F87171",
+    "#FACC15",
+    "#94A3B8",
+]
+chartSequentialColors = [
+    "#172554",
+    "#1E3A8A",
+    "#1E40AF",
+    "#1D4ED8",
+    "#2563EB",
+    "#3B82F6",
+    "#60A5FA",
+    "#93C5FD",
+    "#BFDBFE",
+    "#DBEAFE",
+]
+dataframeBorderColor = "#24324D"
+dataframeHeaderBackgroundColor = "#162038"
+dataframeHeaderTextColor = "#E2E8F0"
+
+[theme.light.sidebar]
+backgroundColor = "#F7FAFF"
+secondaryBackgroundColor = "#EBF2FD"
+codeBackgroundColor = "#EBF2FD"
+textColor = "#0F172A"
+borderColor = "#DBE4F0"
+primaryColor = "#1D4ED8"
+linkColor = "#1D4ED8"
+
+[theme.dark.sidebar]
+backgroundColor = "#080D1A"
+secondaryBackgroundColor = "#111A2E"
+codeBackgroundColor = "#111A2E"
+textColor = "#F1F5F9"
+borderColor = "#24324D"
+primaryColor = "#3B82F6"
 linkColor = "#93C5FD"
