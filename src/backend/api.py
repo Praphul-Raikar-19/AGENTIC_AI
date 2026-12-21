@@ -74,6 +74,9 @@ async def health() -> dict[str, Any]:
         chunks = json.loads(idx_file.read_text(encoding="utf-8"))
         docs_count = len({c["source"] for c in chunks})
 
+    smtp_host = (settings.smtp_host or "").strip()
+    smtp_user = (settings.gmail_user or "").strip()
+    smtp_pass = (settings.gmail_app_password or "").strip()
     return {
         "status": "ok",
         "backend_url": settings.backend_url,
@@ -83,6 +86,10 @@ async def health() -> dict[str, Any]:
         "documents_indexed": docs_count,
         "llm_provider": settings.llm_provider,
         "llm_model": settings.ollama_model if settings.llm_provider == "ollama" else settings.openai_model,
+        "smtp_host": smtp_host,
+        "smtp_user": smtp_user,
+        "smtp_is_sandbox": "ethereal.email" in smtp_host.lower(),
+        "smtp_configured": bool(smtp_user and smtp_pass and "your_" not in smtp_user and "your_" not in smtp_pass),
     }
 
 

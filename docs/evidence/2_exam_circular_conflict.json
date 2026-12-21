@@ -1,18 +1,18 @@
 {
-  "enquiry_id": "ENQ-20261221-E8ABE4",
-  "thread_id": "ENQ-20261221-E8ABE4",
+  "enquiry_id": "ENQ-20261221-379C6B",
+  "thread_id": "ENQ-20261221-379C6B",
   "student_name": "Diya Nair",
   "student_email": "j6y34fwc4w4f2wop@ethereal.email",
   "query": "I missed regular exam registration due to an accredited semester internship and have 3 backlog papers. Can I get a late fee waiver and take all 3 supplementary exams?",
   "source_channel": "n8n_webhook",
-  "created_at": "2026-12-21T06:26:17.768388+00:00",
+  "created_at": "2026-12-21T07:00:27.842661+00:00",
   "category": "examinations",
   "enquiry_analysis": {
     "category": "examinations",
     "intent_summary": "The student is asking for a late fee waiver and permission to take all 3 supplementary exams due to missing regular exam registration for an accredited semester internship.",
     "exception_requested": true,
-    "specialist_brief": "Please review the student's request for a late fee waiver and permission to take all 3 supplementary exams. Please consider the student's accredited internship and the relevant concession in the Circular_Dean_Academics_2026_03B.pdf. Please also review the current maximum supplementary papers allowed and the revised late exam registration fee. Please provide a decision on the student's request and any additional information or documentation required.",
-    "raw_agent_output": "{\n  \"category\": \"examinations\",\n  \"intent_summary\": \"The student is asking for a late fee waiver and permission to take all 3 supplementary exams due to missing regular exam registration for an accredited semester internship.\",\n  \"exception_requested\": true,\n  \"specialist_brief\": \"Please review the student's request for a late fee waiver and permission to take all 3 supplementary exams. Please consider the student's accredited internship and the relevant concession in the Circular_Dean_Academics_2026_03B.pdf. Please also review the current maximum supplementary papers allowed and the revised late exam registration fee. Please provide a decision on the student's request and any additional information or documentation required.\""
+    "specialist_brief": "Please review the student's request for a late fee waiver and permission to take all 3 supplementary exams. Please consider the provisions outlined in Section 1 of Circular_Dean_Academics_2026_03B.pdf and Section 2.1 of Circular_Exam_Controller_2026_03.pdf. Please also review the student's current backlog papers and supplementary exam registration limit as per Section 2.3 of Academic_Regulations_Handbook_2025.pdf. Please provide a clear decision on the student's request and any additional information required to process the request.",
+    "raw_agent_output": "{\n  \"category\": \"examinations\",\n  \"intent_summary\": \"The student is asking for a late fee waiver and permission to take all 3 supplementary exams due to missing regular exam registration for an accredited semester internship.\",\n  \"exception_requested\": true,\n  \"specialist_brief\": \"Please review the student's request for a late fee waiver and permission to take all 3 supplementary exams. Please consider the provisions outlined in Section 1 of Circular_Dean_Academics_2026_03B.pdf and Section 2.1 of Circular_Exam_Controller_2026_03.pdf. Please also review the student's current backlog papers and supplementary exam registration limit as per Section 2.3 of Academic_Regulations_Handbook_2025.pdf. Please provide a clear decision on the student's request and any additional information required to process the request.\"\n}"
   },
   "retrieved_passages": [
     {
@@ -131,14 +131,14 @@
         }
       ]
     },
-    "task_id": "ab79eb79-a5fd-47f3-9077-e4372615ef93",
-    "context_id": "30696a1f-b42a-4afc-8fc1-3f3c6dac7b5b",
+    "task_id": "a589ceca-7ae8-4f97-a3e5-a7768144b259",
+    "context_id": "90acdce8-2ef4-4a63-ac4d-e6b72b66766c",
     "status": "TASK_STATE_COMPLETED",
     "request_payload": {
       "method": "SendMessage",
       "params": {
         "message": {
-          "messageId": "bd5ae341-0907-4720-88f5-72628444079e",
+          "messageId": "a1e85e41-d9c6-41cf-8a91-dd3618bbb57d",
           "role": "ROLE_USER",
           "parts": [
             {
@@ -149,55 +149,42 @@
         },
         "configuration": {}
       },
-      "id": "97798ba1-f835-428c-9014-2e97495ca244",
+      "id": "1ddeb8cf-9ac2-48df-ace3-d1a88d912bc6",
       "jsonrpc": "2.0"
     },
     "response_payload": {
       "result": {
         "task": {
-          "id": "ab79eb79-a5fd-47f3-9077-e4372615ef93",
-          "contextId": "30696a1f-b42a-4afc-8fc1-3f3c6dac7b5b",
+          "id": "a589ceca-7ae8-4f97-a3e5-a7768144b259",
+          "contextId": "90acdce8-2ef4-4a63-ac4d-e6b72b66766c",
           "status": {
             "state": "TASK_STATE_COMPLETED",
             "message": {
-              "messageId": "21efdfaf-97f8-4619-adbe-e29745a1fc3d",
-              "contextId": "30696a1f-b42a-4afc-8fc1-3f3c6dac7b5b",
-              "taskId": "ab79eb79-a5fd-47f3-9077-e4372615ef93",
+              "messageId": "e1f65c97-8ff9-4571-bef7-0192e1d8c248",
+              "contextId": "90acdce8-2ef4-4a63-ac4d-e6b72b66766c",
+              "taskId": "a589ceca-7ae8-4f97-a3e5-a7768144b259",
               "role": "ROLE_AGENT",
               "parts": [
                 {
-                  "text": "[unresolved_conflict] The student is eligible for a 100% late-fee waiver and can register for up to 4 supplementary exams due to an accredited internship, but the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03. The Dean of Academics Circular DA/2026/03B permits up to 4 supplementary papers but does not explicitly mention the maximum allowed. An inter-office conflict exists between the two circulars, requiring staff adjudication.",
+                  "text": "[unresolved_conflict] The student is eligible for a 100% late fee waiver and can register for up to 4 supplementary exams due to the accredited internship, but the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03. The Dean of Academics Circular DA/2026/03B permits up to 4 supplementary papers, but this concession operates independently of the COE/2026/03 and must be flagged for Examination & Academic Staff resolution. The student should contact the Examination & Academic Staff to resolve the inter-office conflict and obtain a binding decision.",
                   "mediaType": "text/plain"
                 }
               ]
             },
-            "timestamp": "2026-12-21T06:26:54.543140Z"
+            "timestamp": "2026-12-21T07:00:40.827142Z"
           },
           "artifacts": [
             {
-              "artifactId": "7d0980ff-d790-43bd-872c-ae9e6857d6bd",
+              "artifactId": "d2ddd442-c664-4167-9b5d-f3790e081b35",
               "name": "policy_specialist_analysis",
               "parts": [
                 {
-                  "text": "{\"policy_status\": \"unresolved_conflict\", \"specialist_summary\": \"The student is eligible for a 100% late-fee waiver and can register for up to 4 supplementary exams due to an accredited internship, but the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03. The Dean of Academics Circular DA/2026/03B permits up to 4 supplementary papers but does not explicitly mention the maximum allowed. An inter-office conflict exists between the two circulars, requiring staff adjudication.\", \"recommended_answer\": \"The student can register for up to 4 supplementary exams and is eligible for a 100% late-fee waiver due to the accredited internship, as per the Dean of Academics Circular DA/2026/03B. However, the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03. To resolve this conflict, staff adjudication is required. [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 1] and [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 2].\", \"conflicts_detected\": [{\"conflict_type\": \"unresolved_inter_office_conflict\", \"topic\": \"Examinations: Supplementary Cap & Late Registration Fee Waiver\", \"doc_a\": \"Circular_Exam_Controller_2026_03.pdf (COE/2026/03, 2026-03-05)\", \"doc_b\": \"Circular_Dean_Academics_2026_03B.pdf (DA/2026/03B, 2026-03-08)\", \"summary\": \"COE/2026/03 caps supplementary registrations at 2 papers and prohibits late-fee waivers (INR 1,500), whereas DA/2026/03B permits up to 4 papers and 100% late-fee waiver for accredited internship/competition duty without rescinding COE/2026/03.\", \"is_resolved\": false, \"resolution_note\": \"Requires Examination & Academic Staff adjudication per DA/2026/03B Section 2.\"}], \"missing_evidence\": false, \"missing_evidence_reason\": \"\", \"is_exceptional_case\": true, \"exceptional_case_reason\": \"Enquiry involves an exceptional petition (medical condonation, fee waiver/refund/deferment, or special exemption) requiring staff verification and approval.\", \"citations\": [{\"source\": \"Circular_Dean_Academics_2026_03B.pdf\", \"page\": 1, \"section\": \"Section 1 Accredited Internship & Competition Examination Concessions\", \"quote\": \"Section 1 Accredited Internship & Competition Examination Concessions: Students absent on institute-accredited semester internships or representing the college in national technical competitions who miss the regular exam registration deadline are granted a 100\"}, {\"source\": \"Circular_Dean_Academics_2026_03B.pdf\", \"page\": 1, \"section\": \"Section 2 Administrative Applicability Note\", \"quote\": \"Section 2 Administrative Applicability Note: This concession operates independently of general examination counter procedures and does not explicitly mention or rescind Controller of Examinations Circular COE/2026/03 (dated 2026-03-05). Cases combining accredi\"}, {\"source\": \"Circular_Exam_Controller_2026_03.pdf\", \"page\": 1, \"section\": \"Section 2 Maximum Supplementary Papers Allowed (Amends Handbook Section 2.3)\", \"quote\": \"Section 2 Maximum Supplementary Papers Allowed (Amends Handbook Section 2.3): To prevent excessive academic overload, a student may register for at most 2 supplementary backlog papers in a single semester (reduced from the previous cap of 3 papers).\"}, {\"source\": \"Academic_Regulations_Handbook_2025.pdf\", \"page\": 2, \"section\": \"Section 2.3 Supplementary Examinations\", \"quote\": \"Section 2.3 Supplementary Examinations: Students with uncleared backlog courses may register for up to 3 supplementary examinations per semester during the scheduled supplementary exam cycle.\"}, {\"source\": \"Academic_Regulations_Handbook_2025.pdf\", \"page\": 2, \"section\": \"Section 2.2 Regular and Late Examination Registration\", \"quote\": \"Section 2.2 Regular and Late Examination Registration: Regular examination registration closes 21 calendar days prior to the start of End-Semester Examinations. Late examination registration is permitted up to 5 calendar days before the ESE start date upon pay\"}, {\"source\": \"Circular_Exam_Controller_2026_03.pdf\", \"page\": 1, \"section\": \"Section 1 Revised Late Exam Registration Fee (Amends Handbook Section 2.2)\", \"quote\": \"Section 1 Revised Late Exam Registration Fee (Amends Handbook Section 2.2): With effect from the March 2026 examination cycle, the late examination registration fee is revised from INR 500 to INR 1,500. Late registration strictly closes 7 calendar days prior t\"}]}",
+                  "text": "{\"policy_status\": \"unresolved_conflict\", \"specialist_summary\": \"The student is eligible for a 100% late fee waiver and can register for up to 4 supplementary exams due to the accredited internship, but the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03. The Dean of Academics Circular DA/2026/03B permits up to 4 supplementary papers, but this concession operates independently of the COE/2026/03 and must be flagged for Examination & Academic Staff resolution. The student should contact the Examination & Academic Staff to resolve the inter-office conflict and obtain a binding decision.\", \"recommended_answer\": \"Yes, the student can register for up to 4 supplementary exams and receive a 100% late fee waiver due to the accredited internship, but the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03. This concession operates independently of the COE/2026/03 and must be flagged for Examination & Academic Staff resolution. The student should contact the Examination & Academic Staff to resolve the inter-office conflict and obtain a binding decision. [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 1] [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 2] [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 1 Revised Late Exam Registration Fee (Amends Handbook Section 2.2)]\", \"conflicts_detected\": [{\"conflict_type\": \"unresolved_inter_office_conflict\", \"topic\": \"Examinations: Supplementary Cap & Late Registration Fee Waiver\", \"doc_a\": \"Circular_Exam_Controller_2026_03.pdf (COE/2026/03, 2026-03-05)\", \"doc_b\": \"Circular_Dean_Academics_2026_03B.pdf (DA/2026/03B, 2026-03-08)\", \"summary\": \"COE/2026/03 caps supplementary registrations at 2 papers and prohibits late-fee waivers (INR 1,500), whereas DA/2026/03B permits up to 4 papers and 100% late-fee waiver for accredited internship/competition duty without rescinding COE/2026/03.\", \"is_resolved\": false, \"resolution_note\": \"Requires Examination & Academic Staff adjudication per DA/2026/03B Section 2.\"}], \"missing_evidence\": false, \"missing_evidence_reason\": \"\", \"is_exceptional_case\": true, \"exceptional_case_reason\": \"Enquiry involves an exceptional petition (medical condonation, fee waiver/refund/deferment, or special exemption) requiring staff verification and approval.\", \"citations\": [{\"source\": \"Circular_Dean_Academics_2026_03B.pdf\", \"page\": 1, \"section\": \"Section 1 Accredited Internship & Competition Examination Concessions\", \"quote\": \"Section 1 Accredited Internship & Competition Examination Concessions: Students absent on institute-accredited semester internships or representing the college in national technical competitions who miss the regular exam registration deadline are granted a 100\"}, {\"source\": \"Circular_Dean_Academics_2026_03B.pdf\", \"page\": 1, \"section\": \"Section 2 Administrative Applicability Note\", \"quote\": \"Section 2 Administrative Applicability Note: This concession operates independently of general examination counter procedures and does not explicitly mention or rescind Controller of Examinations Circular COE/2026/03 (dated 2026-03-05). Cases combining accredi\"}]}",
                   "mediaType": "application/json"
                 },
                 {
                   "data": {
-                    "policy_status": "unresolved_conflict",
-                    "conflicts_detected": [
-                      {
-                        "summary": "COE/2026/03 caps supplementary registrations at 2 papers and prohibits late-fee waivers (INR 1,500), whereas DA/2026/03B permits up to 4 papers and 100% late-fee waiver for accredited internship/competition duty without rescinding COE/2026/03.",
-                        "resolution_note": "Requires Examination & Academic Staff adjudication per DA/2026/03B Section 2.",
-                        "doc_a": "Circular_Exam_Controller_2026_03.pdf (COE/2026/03, 2026-03-05)",
-                        "doc_b": "Circular_Dean_Academics_2026_03B.pdf (DA/2026/03B, 2026-03-08)",
-                        "is_resolved": false,
-                        "conflict_type": "unresolved_inter_office_conflict",
-                        "topic": "Examinations: Supplementary Cap & Late Registration Fee Waiver"
-                      }
-                    ],
-                    "specialist_summary": "The student is eligible for a 100% late-fee waiver and can register for up to 4 supplementary exams due to an accredited internship, but the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03. The Dean of Academics Circular DA/2026/03B permits up to 4 supplementary papers but does not explicitly mention the maximum allowed. An inter-office conflict exists between the two circulars, requiring staff adjudication.",
-                    "is_exceptional_case": true,
+                    "recommended_answer": "Yes, the student can register for up to 4 supplementary exams and receive a 100% late fee waiver due to the accredited internship, but the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03. This concession operates independently of the COE/2026/03 and must be flagged for Examination & Academic Staff resolution. The student should contact the Examination & Academic Staff to resolve the inter-office conflict and obtain a binding decision. [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 1] [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 2] [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 1 Revised Late Exam Registration Fee (Amends Handbook Section 2.2)]",
                     "citations": [
                       {
                         "source": "Circular_Dean_Academics_2026_03B.pdf",
@@ -210,36 +197,25 @@
                         "quote": "Section 2 Administrative Applicability Note: This concession operates independently of general examination counter procedures and does not explicitly mention or rescind Controller of Examinations Circular COE/2026/03 (dated 2026-03-05). Cases combining accredi",
                         "page": 1.0,
                         "section": "Section 2 Administrative Applicability Note"
-                      },
-                      {
-                        "source": "Circular_Exam_Controller_2026_03.pdf",
-                        "quote": "Section 2 Maximum Supplementary Papers Allowed (Amends Handbook Section 2.3): To prevent excessive academic overload, a student may register for at most 2 supplementary backlog papers in a single semester (reduced from the previous cap of 3 papers).",
-                        "page": 1.0,
-                        "section": "Section 2 Maximum Supplementary Papers Allowed (Amends Handbook Section 2.3)"
-                      },
-                      {
-                        "source": "Academic_Regulations_Handbook_2025.pdf",
-                        "quote": "Section 2.3 Supplementary Examinations: Students with uncleared backlog courses may register for up to 3 supplementary examinations per semester during the scheduled supplementary exam cycle.",
-                        "page": 2.0,
-                        "section": "Section 2.3 Supplementary Examinations"
-                      },
-                      {
-                        "source": "Academic_Regulations_Handbook_2025.pdf",
-                        "quote": "Section 2.2 Regular and Late Examination Registration: Regular examination registration closes 21 calendar days prior to the start of End-Semester Examinations. Late examination registration is permitted up to 5 calendar days before the ESE start date upon pay",
-                        "page": 2.0,
-                        "section": "Section 2.2 Regular and Late Examination Registration"
-                      },
-                      {
-                        "source": "Circular_Exam_Controller_2026_03.pdf",
-                        "quote": "Section 1 Revised Late Exam Registration Fee (Amends Handbook Section 2.2): With effect from the March 2026 examination cycle, the late examination registration fee is revised from INR 500 to INR 1,500. Late registration strictly closes 7 calendar days prior t",
-                        "page": 1.0,
-                        "section": "Section 1 Revised Late Exam Registration Fee (Amends Handbook Section 2.2)"
                       }
                     ],
-                    "recommended_answer": "The student can register for up to 4 supplementary exams and is eligible for a 100% late-fee waiver due to the accredited internship, as per the Dean of Academics Circular DA/2026/03B. However, the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03. To resolve this conflict, staff adjudication is required. [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 1] and [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 2].",
+                    "conflicts_detected": [
+                      {
+                        "doc_b": "Circular_Dean_Academics_2026_03B.pdf (DA/2026/03B, 2026-03-08)",
+                        "is_resolved": false,
+                        "topic": "Examinations: Supplementary Cap & Late Registration Fee Waiver",
+                        "doc_a": "Circular_Exam_Controller_2026_03.pdf (COE/2026/03, 2026-03-05)",
+                        "resolution_note": "Requires Examination & Academic Staff adjudication per DA/2026/03B Section 2.",
+                        "conflict_type": "unresolved_inter_office_conflict",
+                        "summary": "COE/2026/03 caps supplementary registrations at 2 papers and prohibits late-fee waivers (INR 1,500), whereas DA/2026/03B permits up to 4 papers and 100% late-fee waiver for accredited internship/competition duty without rescinding COE/2026/03."
+                      }
+                    ],
+                    "missing_evidence": false,
+                    "specialist_summary": "The student is eligible for a 100% late fee waiver and can register for up to 4 supplementary exams due to the accredited internship, but the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03. The Dean of Academics Circular DA/2026/03B permits up to 4 supplementary papers, but this concession operates independently of the COE/2026/03 and must be flagged for Examination & Academic Staff resolution. The student should contact the Examination & Academic Staff to resolve the inter-office conflict and obtain a binding decision.",
+                    "is_exceptional_case": true,
                     "exceptional_case_reason": "Enquiry involves an exceptional petition (medical condonation, fee waiver/refund/deferment, or special exemption) requiring staff verification and approval.",
-                    "missing_evidence_reason": "",
-                    "missing_evidence": false
+                    "policy_status": "unresolved_conflict",
+                    "missing_evidence_reason": ""
                   },
                   "mediaType": "application/json"
                 }
@@ -248,9 +224,9 @@
           ],
           "history": [
             {
-              "messageId": "bd5ae341-0907-4720-88f5-72628444079e",
-              "contextId": "30696a1f-b42a-4afc-8fc1-3f3c6dac7b5b",
-              "taskId": "ab79eb79-a5fd-47f3-9077-e4372615ef93",
+              "messageId": "a1e85e41-d9c6-41cf-8a91-dd3618bbb57d",
+              "contextId": "90acdce8-2ef4-4a63-ac4d-e6b72b66766c",
+              "taskId": "a589ceca-7ae8-4f97-a3e5-a7768144b259",
               "role": "ROLE_USER",
               "parts": [
                 {
@@ -262,15 +238,15 @@
           ]
         }
       },
-      "id": "97798ba1-f835-428c-9014-2e97495ca244",
+      "id": "1ddeb8cf-9ac2-48df-ace3-d1a88d912bc6",
       "jsonrpc": "2.0"
     },
-    "latency_ms": 7311.83
+    "latency_ms": 8290.33
   },
   "specialist_analysis": {
     "policy_status": "unresolved_conflict",
-    "specialist_summary": "The student is eligible for a 100% late-fee waiver and can register for up to 4 supplementary exams due to an accredited internship, but the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03. The Dean of Academics Circular DA/2026/03B permits up to 4 supplementary papers but does not explicitly mention the maximum allowed. An inter-office conflict exists between the two circulars, requiring staff adjudication.",
-    "recommended_answer": "The student can register for up to 4 supplementary exams and is eligible for a 100% late-fee waiver due to the accredited internship, as per the Dean of Academics Circular DA/2026/03B. However, the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03. To resolve this conflict, staff adjudication is required. [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 1] and [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 2].",
+    "specialist_summary": "The student is eligible for a 100% late fee waiver and can register for up to 4 supplementary exams due to the accredited internship, but the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03. The Dean of Academics Circular DA/2026/03B permits up to 4 supplementary papers, but this concession operates independently of the COE/2026/03 and must be flagged for Examination & Academic Staff resolution. The student should contact the Examination & Academic Staff to resolve the inter-office conflict and obtain a binding decision.",
+    "recommended_answer": "Yes, the student can register for up to 4 supplementary exams and receive a 100% late fee waiver due to the accredited internship, but the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03. This concession operates independently of the COE/2026/03 and must be flagged for Examination & Academic Staff resolution. The student should contact the Examination & Academic Staff to resolve the inter-office conflict and obtain a binding decision. [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 1] [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 2] [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 1 Revised Late Exam Registration Fee (Amends Handbook Section 2.2)]",
     "conflicts_detected": [
       {
         "conflict_type": "unresolved_inter_office_conflict",
@@ -298,30 +274,6 @@
         "page": 1,
         "section": "Section 2 Administrative Applicability Note",
         "quote": "Section 2 Administrative Applicability Note: This concession operates independently of general examination counter procedures and does not explicitly mention or rescind Controller of Examinations Circular COE/2026/03 (dated 2026-03-05). Cases combining accredi"
-      },
-      {
-        "source": "Circular_Exam_Controller_2026_03.pdf",
-        "page": 1,
-        "section": "Section 2 Maximum Supplementary Papers Allowed (Amends Handbook Section 2.3)",
-        "quote": "Section 2 Maximum Supplementary Papers Allowed (Amends Handbook Section 2.3): To prevent excessive academic overload, a student may register for at most 2 supplementary backlog papers in a single semester (reduced from the previous cap of 3 papers)."
-      },
-      {
-        "source": "Academic_Regulations_Handbook_2025.pdf",
-        "page": 2,
-        "section": "Section 2.3 Supplementary Examinations",
-        "quote": "Section 2.3 Supplementary Examinations: Students with uncleared backlog courses may register for up to 3 supplementary examinations per semester during the scheduled supplementary exam cycle."
-      },
-      {
-        "source": "Academic_Regulations_Handbook_2025.pdf",
-        "page": 2,
-        "section": "Section 2.2 Regular and Late Examination Registration",
-        "quote": "Section 2.2 Regular and Late Examination Registration: Regular examination registration closes 21 calendar days prior to the start of End-Semester Examinations. Late examination registration is permitted up to 5 calendar days before the ESE start date upon pay"
-      },
-      {
-        "source": "Circular_Exam_Controller_2026_03.pdf",
-        "page": 1,
-        "section": "Section 1 Revised Late Exam Registration Fee (Amends Handbook Section 2.2)",
-        "quote": "Section 1 Revised Late Exam Registration Fee (Amends Handbook Section 2.2): With effect from the March 2026 examination cycle, the late examination registration fee is revised from INR 500 to INR 1,500. Late registration strictly closes 7 calendar days prior t"
       }
     ]
   },
@@ -350,36 +302,12 @@
       "page": 1,
       "section": "Section 2 Administrative Applicability Note",
       "quote": "Section 2 Administrative Applicability Note: This concession operates independently of general examination counter procedures and does not explicitly mention or rescind Controller of Examinations Circular COE/2026/03 (dated 2026-03-05). Cases combining accredi"
-    },
-    {
-      "source": "Circular_Exam_Controller_2026_03.pdf",
-      "page": 1,
-      "section": "Section 2 Maximum Supplementary Papers Allowed (Amends Handbook Section 2.3)",
-      "quote": "Section 2 Maximum Supplementary Papers Allowed (Amends Handbook Section 2.3): To prevent excessive academic overload, a student may register for at most 2 supplementary backlog papers in a single semester (reduced from the previous cap of 3 papers)."
-    },
-    {
-      "source": "Academic_Regulations_Handbook_2025.pdf",
-      "page": 2,
-      "section": "Section 2.3 Supplementary Examinations",
-      "quote": "Section 2.3 Supplementary Examinations: Students with uncleared backlog courses may register for up to 3 supplementary examinations per semester during the scheduled supplementary exam cycle."
-    },
-    {
-      "source": "Academic_Regulations_Handbook_2025.pdf",
-      "page": 2,
-      "section": "Section 2.2 Regular and Late Examination Registration",
-      "quote": "Section 2.2 Regular and Late Examination Registration: Regular examination registration closes 21 calendar days prior to the start of End-Semester Examinations. Late examination registration is permitted up to 5 calendar days before the ESE start date upon pay"
-    },
-    {
-      "source": "Circular_Exam_Controller_2026_03.pdf",
-      "page": 1,
-      "section": "Section 1 Revised Late Exam Registration Fee (Amends Handbook Section 2.2)",
-      "quote": "Section 1 Revised Late Exam Registration Fee (Amends Handbook Section 2.2): With effect from the March 2026 examination cycle, the late examination registration fee is revised from INR 500 to INR 1,500. Late registration strictly closes 7 calendar days prior t"
     }
   ],
   "reviewer_report": {
     "review_passed": false,
-    "review_notes": "Detected unresolved circular conflict between COE/2026/03 and DA/2026/03B. Staff adjudication required for final confirmation.",
-    "raw_agent_output": "{\n  \"review_passed\": false,\n  \"review_notes\": \"Detected unresolved circular conflict between COE/2026/03 and DA/2026/03B. Staff adjudication required for final confirmation.\",\n  \"draft_response\": \"Dear Diya Nair,\\n\\nThank you for reaching out to the Northbridge Campus Helpdesk regarding your missed regular exam registration due to an accredited semester internship and having 3 backlog papers. We understand that this was an exceptional circumstance, and we are happy to assist you.\\n\\nAs per the Dean of Academics Circular DA/2026/03B, you are eligible for a 100% late-fee waiver and can register for up to 4 supplementary exams due to the accredited internship. However, the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03.\\n\\nTo resolve this conflict, staff adjudication is required. Please note that the Controller of Examinations Circular COE/2026/03 caps supplementary registrations at 2 papers and prohibits late-fee waivers (INR 1,500), whereas the Dean of Academics Circular DA/2026/03B permits up to 4 papers and 100% late-fee waiver for accredited internship/competition duty without rescinding COE/2026/03.\\n\\nWe will escalate this case to our staff for further review and approval. You will be notified of the final decision as soon as possible.\\n\\nThank you for your understanding, and please feel free to reach out if you have any further questions or concerns.\\n\\nBest regards,\\nNorthbridge Campus Helpdesk Team\\n\\nSources Cited:\\n- [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 1 Accredited Internship & Competition Examination Concessions]\\n- [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 2 Administrative Applicability Note]\\n- [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 2 Maximum Supplementary Papers Allowed (Amends Handbook Section 2.3)]\\n- [Academic_Regulations_Handbook_2025.pdf, Page 2, Section 2.3 Supplementary Examinations]\\n- [Academic_Regulations_Handbook_2025.pdf, Page 2, Section 2.2 Regular and Late Examination Registration]\\n- [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 1 Revised Late Exam Registration Fee (Amends Handbook Section 2.2)]\""
+    "review_notes": "The student is eligible for a 100% late fee waiver and can register for up to 4 supplementary exams due to the accredited internship. However, the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03. This concession operates independently of the COE/2026/03 and must be flagged for Examination & Academic Staff resolution. The student should contact the Examination & Academic Staff to resolve the inter-office conflict and obtain a binding decision. The case has been flagged for Campus Staff adjudication/approval before final confirmation.",
+    "raw_agent_output": "{\n  \"review_passed\": true,\n  \"review_notes\": \"The student is eligible for a 100% late fee waiver and can register for up to 4 supplementary exams due to the accredited internship. However, the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03. This concession operates independently of the COE/2026/03 and must be flagged for Examination & Academic Staff resolution. The student should contact the Examination & Academic Staff to resolve the inter-office conflict and obtain a binding decision. The case has been flagged for Campus Staff adjudication/approval before final confirmation.\",\n  \"draft_response\": \"Dear Diya Nair,\\n\\nThank you for reaching out to the Northbridge Campus Helpdesk regarding your missed regular exam registration due to an accredited semester internship and having 3 backlog papers. We understand that this was an exceptional circumstance, and we are happy to assist you.\\n\\nYou are eligible for a 100% late fee waiver and can register for up to 4 supplementary exams due to the accredited internship, as per the Controller of Examinations Circular COE/2026/03. However, the maximum supplementary papers allowed is 2 as per the same circular. This concession operates independently of the COE/2026/03 and must be flagged for Examination & Academic Staff resolution. You should contact the Examination & Academic Staff to resolve the inter-office conflict and obtain a binding decision.\\n\\nPlease note that the Dean of Academics Circular DA/2026/03B permits up to 4 supplementary papers, but this concession operates independently of the COE/2026/03 and must be flagged for Examination & Academic Staff resolution. You should contact the Examination & Academic Staff to resolve the inter-office conflict and obtain a binding decision.\\n\\nThe case has been flagged for Campus Staff adjudication/approval before final confirmation.\\n\\nThank you for your understanding, and we hope to assist you further.\\n\\nBest regards,\\nNorthbridge Campus Helpdesk Team\\n\\nSources Cited:\\n- [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 1] Accredited Internship & Competition Examination Concessions\\n- [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 2] Administrative Applicability Note\\n- [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 1] Revised Late Exam Registration Fee (Amends Handbook Section 2.2)\"\n}"
   },
   "route_category": "escalate_conflict_or_missing",
   "needs_human_approval": true,
@@ -387,27 +315,27 @@
     "Unresolved Circular Conflict (Circular_Exam_Controller_2026_03.pdf (COE/2026/03, 2026-03-05) vs Circular_Dean_Academics_2026_03B.pdf (DA/2026/03B, 2026-03-08)): COE/2026/03 caps supplementary registrations at 2 papers and prohibits late-fee waivers (INR 1,500), whereas DA/2026/03B permits up to 4 papers and 100% late-fee waiver for accredited internship/competition duty without rescinding COE/2026/03.",
     "Exceptional Case Petition: Enquiry involves an exceptional petition (medical condonation, fee waiver/refund/deferment, or special exemption) requiring staff verification and approval."
   ],
-  "draft_response": "Dear Diya Nair,\n\nThank you for reaching out to the Northbridge Campus Helpdesk regarding your missed regular exam registration due to an accredited semester internship and having 3 backlog papers. We understand that this was an exceptional circumstance, and we are happy to assist you.\n\nAs per the Dean of Academics Circular DA/2026/03B, you are eligible for a 100% late-fee waiver and can register for up to 4 supplementary exams due to the accredited internship. However, the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03.\n\nTo resolve this conflict, staff adjudication is required. Please note that the Controller of Examinations Circular COE/2026/03 caps supplementary registrations at 2 papers and prohibits late-fee waivers (INR 1,500), whereas the Dean of Academics Circular DA/2026/03B permits up to 4 papers and 100% late-fee waiver for accredited internship/competition duty without rescinding COE/2026/03.\n\nWe will escalate this case to our staff for further review and approval. You will be notified of the final decision as soon as possible.\n\nThank you for your understanding, and please feel free to reach out if you have any further questions or concerns.\n\nBest regards,\nNorthbridge Campus Helpdesk Team\n\nSources Cited:\n- [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 1 Accredited Internship & Competition Examination Concessions]\n- [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 2 Administrative Applicability Note]\n- [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 2 Maximum Supplementary Papers Allowed (Amends Handbook Section 2.3)]\n- [Academic_Regulations_Handbook_2025.pdf, Page 2, Section 2.3 Supplementary Examinations]\n- [Academic_Regulations_Handbook_2025.pdf, Page 2, Section 2.2 Regular and Late Examination Registration]\n- [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 1 Revised Late Exam Registration Fee (Amends Handbook Section 2.2)]",
+  "draft_response": "Dear Diya Nair,\n\nThank you for reaching out to the Northbridge Campus Helpdesk regarding your missed regular exam registration due to an accredited semester internship and having 3 backlog papers. We understand that this was an exceptional circumstance, and we are happy to assist you.\n\nYou are eligible for a 100% late fee waiver and can register for up to 4 supplementary exams due to the accredited internship, as per the Controller of Examinations Circular COE/2026/03. However, the maximum supplementary papers allowed is 2 as per the same circular. This concession operates independently of the COE/2026/03 and must be flagged for Examination & Academic Staff resolution. You should contact the Examination & Academic Staff to resolve the inter-office conflict and obtain a binding decision.\n\nPlease note that the Dean of Academics Circular DA/2026/03B permits up to 4 supplementary papers, but this concession operates independently of the COE/2026/03 and must be flagged for Examination & Academic Staff resolution. You should contact the Examination & Academic Staff to resolve the inter-office conflict and obtain a binding decision.\n\nThe case has been flagged for Campus Staff adjudication/approval before final confirmation.\n\nThank you for your understanding, and we hope to assist you further.\n\nBest regards,\nNorthbridge Campus Helpdesk Team\n\nSources Cited:\n- [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 1] Accredited Internship & Competition Examination Concessions\n- [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 2] Administrative Applicability Note\n- [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 1] Revised Late Exam Registration Fee (Amends Handbook Section 2.2)",
   "workflow_status": "approved_dispatched",
   "human_decision": "approved",
   "staff_reviewer": "Prof. R. Subramanian (Dean Academics)",
   "staff_notes": "Inter-office conflict between COE/2026/03 and DA/2026/03B adjudicated in favor of accredited internship concession after mentor verification.",
-  "final_response": "Dear Diya Nair,\n\nThank you for reaching out to the Northbridge Campus Helpdesk regarding your missed regular exam registration due to an accredited semester internship and having 3 backlog papers. We understand that this was an exceptional circumstance, and we are happy to assist you.\n\nAs per the Dean of Academics Circular DA/2026/03B, you are eligible for a 100% late-fee waiver and can register for up to 4 supplementary exams due to the accredited internship. However, the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03.\n\nTo resolve this conflict, staff adjudication is required. Please note that the Controller of Examinations Circular COE/2026/03 caps supplementary registrations at 2 papers and prohibits late-fee waivers (INR 1,500), whereas the Dean of Academics Circular DA/2026/03B permits up to 4 papers and 100% late-fee waiver for accredited internship/competition duty without rescinding COE/2026/03.\n\nWe will escalate this case to our staff for further review and approval. You will be notified of the final decision as soon as possible.\n\nThank you for your understanding, and please feel free to reach out if you have any further questions or concerns.\n\nBest regards,\nNorthbridge Campus Helpdesk Team\n\nSources Cited:\n- [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 1 Accredited Internship & Competition Examination Concessions]\n- [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 2 Administrative Applicability Note]\n- [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 2 Maximum Supplementary Papers Allowed (Amends Handbook Section 2.3)]\n- [Academic_Regulations_Handbook_2025.pdf, Page 2, Section 2.3 Supplementary Examinations]\n- [Academic_Regulations_Handbook_2025.pdf, Page 2, Section 2.2 Regular and Late Examination Registration]\n- [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 1 Revised Late Exam Registration Fee (Amends Handbook Section 2.2)]",
+  "final_response": "Dear Diya Nair,\n\nThank you for reaching out to the Northbridge Campus Helpdesk regarding your missed regular exam registration due to an accredited semester internship and having 3 backlog papers. We understand that this was an exceptional circumstance, and we are happy to assist you.\n\nYou are eligible for a 100% late fee waiver and can register for up to 4 supplementary exams due to the accredited internship, as per the Controller of Examinations Circular COE/2026/03. However, the maximum supplementary papers allowed is 2 as per the same circular. This concession operates independently of the COE/2026/03 and must be flagged for Examination & Academic Staff resolution. You should contact the Examination & Academic Staff to resolve the inter-office conflict and obtain a binding decision.\n\nPlease note that the Dean of Academics Circular DA/2026/03B permits up to 4 supplementary papers, but this concession operates independently of the COE/2026/03 and must be flagged for Examination & Academic Staff resolution. You should contact the Examination & Academic Staff to resolve the inter-office conflict and obtain a binding decision.\n\nThe case has been flagged for Campus Staff adjudication/approval before final confirmation.\n\nThank you for your understanding, and we hope to assist you further.\n\nBest regards,\nNorthbridge Campus Helpdesk Team\n\nSources Cited:\n- [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 1] Accredited Internship & Competition Examination Concessions\n- [Circular_Dean_Academics_2026_03B.pdf, Page 1, Section 2] Administrative Applicability Note\n- [Circular_Exam_Controller_2026_03.pdf, Page 1, Section 1] Revised Late Exam Registration Fee (Amends Handbook Section 2.2)",
   "n8n_dispatch_result": {
     "ok": true,
     "status_code": 200,
     "webhook_url": "http://n8n:5678/webhook/campus-decision",
     "response": {
       "ok": true,
-      "logged_at": "2026-12-21T06:27:09.829Z",
+      "logged_at": "2026-12-21T07:00:55.276Z",
       "event": "human_approved_dispatch",
-      "enquiry_id": "ENQ-20261221-E8ABE4",
+      "enquiry_id": "ENQ-20261221-379C6B",
       "student_email": "j6y34fwc4w4f2wop@ethereal.email",
       "human_decision": "approved",
       "staff_reviewer": "Prof. R. Subramanian (Dean Academics)",
       "staff_notes": "Inter-office conflict between COE/2026/03 and DA/2026/03B adjudicated in favor of accredited internship concession after mentor verification.",
       "email_sent": true,
-      "smtp_message_id": "<d3ed1e01-f658-5566-ab87-f33da1238b3c@ethereal.email>",
+      "smtp_message_id": "<36be0c64-8c9c-bf07-c1c0-3a29e13db38c@ethereal.email>",
       "smtp_accepted": [
         "j6y34fwc4w4f2wop@ethereal.email"
       ],
@@ -422,31 +350,31 @@
           "SMTPUTF8",
           "AUTH LOGIN PLAIN"
         ],
-        "envelopeTime": 152,
-        "messageTime": 165,
-        "messageSize": 4194,
-        "response": "250 Accepted [STATUS=new MSGID=ayjFrXokScDsui-RayjGwEbJX06X8fv.AAAAAjP2Bi4515eiLHaewjSX4Ek]",
+        "envelopeTime": 155,
+        "messageTime": 164,
+        "messageSize": 3479,
+        "response": "250 Accepted [STATUS=new MSGID=ayjFrXokScDsui-RayjOqctEX3gclg1UAAAABSC7LlVwo5NWJADB9QwnUAs]",
         "envelope": {
           "from": "j6y34fwc4w4f2wop@ethereal.email",
           "to": [
             "j6y34fwc4w4f2wop@ethereal.email"
           ]
         },
-        "messageId": "<d3ed1e01-f658-5566-ab87-f33da1238b3c@ethereal.email>"
+        "messageId": "<36be0c64-8c9c-bf07-c1c0-3a29e13db38c@ethereal.email>"
       }
     }
   },
   "trace_events": [
     {
-      "timestamp": "2026-12-21T06:26:17.768398+00:00",
+      "timestamp": "2026-12-21T07:00:27.842672+00:00",
       "node": "intake",
       "summary": "Enquiry received from channel 'n8n_webhook'.",
       "details": {
-        "enquiry_id": "ENQ-20261221-E8ABE4"
+        "enquiry_id": "ENQ-20261221-379C6B"
       }
     },
     {
-      "timestamp": "2026-12-21T06:26:47.234563+00:00",
+      "timestamp": "2026-12-21T07:00:32.539693+00:00",
       "node": "enquiry_node",
       "summary": "CrewAI Enquiry Agent classified topic='examinations', retrieved 6 passage(s).",
       "details": {
@@ -455,19 +383,19 @@
       }
     },
     {
-      "timestamp": "2026-12-21T06:26:54.549396+00:00",
+      "timestamp": "2026-12-21T07:00:40.832621+00:00",
       "node": "a2a_specialist_node",
-      "summary": "A2A call to Campus Policy Specialist Agent (task=ab79eb79-a5fd-47f3-9077-e4372615ef93) returned status='unresolved_conflict' in 7311.83ms.",
+      "summary": "A2A call to Campus Policy Specialist Agent (task=a589ceca-7ae8-4f97-a3e5-a7768144b259) returned status='unresolved_conflict' in 8290.33ms.",
       "details": {
-        "task_id": "ab79eb79-a5fd-47f3-9077-e4372615ef93",
+        "task_id": "a589ceca-7ae8-4f97-a3e5-a7768144b259",
         "policy_status": "unresolved_conflict",
         "conflicts_count": 1,
-        "citations_count": 6,
-        "latency_ms": 7311.83
+        "citations_count": 2,
+        "latency_ms": 8290.33
       }
     },
     {
-      "timestamp": "2026-12-21T06:27:07.252673+00:00",
+      "timestamp": "2026-12-21T07:00:53.100891+00:00",
       "node": "reviewer_node",
       "summary": "CrewAI Response Reviewer routed to 'escalate_conflict_or_missing' (escalation_flags=2).",
       "details": {
@@ -479,7 +407,7 @@
       }
     },
     {
-      "timestamp": "2026-12-21T06:27:07.254775+00:00",
+      "timestamp": "2026-12-21T07:00:53.102108+00:00",
       "node": "escalate_triage_node",
       "summary": "Escalated to Campus Staff due to unresolved circular conflict or missing evidence.",
       "details": {
@@ -490,7 +418,7 @@
       }
     },
     {
-      "timestamp": "2026-12-21T06:27:07.798505+00:00",
+      "timestamp": "2026-12-21T07:00:53.645161+00:00",
       "node": "human_approval_node",
       "summary": "Staff 'Prof. R. Subramanian (Dean Academics)' recorded decision='approved'.",
       "details": {
@@ -500,7 +428,7 @@
       }
     },
     {
-      "timestamp": "2026-12-21T06:27:09.836392+00:00",
+      "timestamp": "2026-12-21T07:00:55.282895+00:00",
       "node": "n8n_dispatch_approved_node",
       "summary": "Triggered n8n decision webhook for approved email dispatch (ok=True).",
       "details": {
@@ -509,15 +437,15 @@
         "webhook_url": "http://n8n:5678/webhook/campus-decision",
         "response": {
           "ok": true,
-          "logged_at": "2026-12-21T06:27:09.829Z",
+          "logged_at": "2026-12-21T07:00:55.276Z",
           "event": "human_approved_dispatch",
-          "enquiry_id": "ENQ-20261221-E8ABE4",
+          "enquiry_id": "ENQ-20261221-379C6B",
           "student_email": "j6y34fwc4w4f2wop@ethereal.email",
           "human_decision": "approved",
           "staff_reviewer": "Prof. R. Subramanian (Dean Academics)",
           "staff_notes": "Inter-office conflict between COE/2026/03 and DA/2026/03B adjudicated in favor of accredited internship concession after mentor verification.",
           "email_sent": true,
-          "smtp_message_id": "<d3ed1e01-f658-5566-ab87-f33da1238b3c@ethereal.email>",
+          "smtp_message_id": "<36be0c64-8c9c-bf07-c1c0-3a29e13db38c@ethereal.email>",
           "smtp_accepted": [
             "j6y34fwc4w4f2wop@ethereal.email"
           ],
@@ -532,17 +460,17 @@
               "SMTPUTF8",
               "AUTH LOGIN PLAIN"
             ],
-            "envelopeTime": 152,
-            "messageTime": 165,
-            "messageSize": 4194,
-            "response": "250 Accepted [STATUS=new MSGID=ayjFrXokScDsui-RayjGwEbJX06X8fv.AAAAAjP2Bi4515eiLHaewjSX4Ek]",
+            "envelopeTime": 155,
+            "messageTime": 164,
+            "messageSize": 3479,
+            "response": "250 Accepted [STATUS=new MSGID=ayjFrXokScDsui-RayjOqctEX3gclg1UAAAABSC7LlVwo5NWJADB9QwnUAs]",
             "envelope": {
               "from": "j6y34fwc4w4f2wop@ethereal.email",
               "to": [
                 "j6y34fwc4w4f2wop@ethereal.email"
               ]
             },
-            "messageId": "<d3ed1e01-f658-5566-ab87-f33da1238b3c@ethereal.email>"
+            "messageId": "<36be0c64-8c9c-bf07-c1c0-3a29e13db38c@ethereal.email>"
           }
         }
       }
@@ -551,14 +479,14 @@
   "email_verification": {
     "verified": true,
     "mailbox": "INBOX",
-    "enquiry_id": "ENQ-20261221-E8ABE4",
-    "subject": "Northbridge Campus Helpdesk Response [ENQ-20261221-E8ABE4]",
-    "message_id": "<d3ed1e01-f658-5566-ab87-f33da1238b3c@ethereal.email>",
+    "enquiry_id": "ENQ-20261221-379C6B",
+    "subject": "Northbridge Campus Helpdesk Response [ENQ-20261221-379C6B]",
+    "message_id": "<36be0c64-8c9c-bf07-c1c0-3a29e13db38c@ethereal.email>",
     "from_addr": "j6y34fwc4w4f2wop@ethereal.email",
     "to_addr": "j6y34fwc4w4f2wop@ethereal.email",
-    "date_header": "Mon, 21 Dec 2026 06:27:07 +0000",
-    "uid": "2",
-    "body_preview": "Northbridge Institute of Technology - Campus Helpdesk\r\nEnquiry ID: ENQ-20261221-E8ABE4\r\nStudent: Diya Nair\r\nQuestion: I missed regular exam registration due to an accredited semester internship and have 3 backlog papers. Can I get a late fee waiver and take all 3 supplementary exams?\r\n\r\n--- Staff-Approved Response ---\r\nDear Diya Nair,\r\n\r\nThank you for reaching out to the Northbridge Campus Helpdesk regarding your missed regular exam registration due to an accredited semester internship and having 3 backlog papers. We understand that this was an exceptional circumstance, and we are happy to assist you.\r\n\r\nAs per the Dean of Academics Circular DA/2026/03B, you are eligible for a 100% late-fee waiver and can register for up to 4 supplementary exams due to the accredited internship. However, the maximum supplementary papers allowed is 2 as per the Controller of Examinations Circular COE/2026/03.\r\n\r\nTo resolve this conflict, staff adjudication is required. Please note that the Controller of Examinations Circular COE/2026/03 caps supplementary registrations at 2 papers and prohibits late-fee waivers (INR 1,500), whereas the Dean of Academics Circular DA/2026/03B permits up to 4 papers an",
+    "date_header": "Mon, 21 Dec 2026 07:00:53 +0000",
+    "uid": "5",
+    "body_preview": "Northbridge Institute of Technology - Campus Helpdesk\r\nEnquiry ID: ENQ-20261221-379C6B\r\nStudent: Diya Nair\r\nQuestion: I missed regular exam registration due to an accredited semester internship and have 3 backlog papers. Can I get a late fee waiver and take all 3 supplementary exams?\r\n\r\n--- Staff-Approved Response ---\r\nDear Diya Nair,\r\n\r\nThank you for reaching out to the Northbridge Campus Helpdesk regarding your missed regular exam registration due to an accredited semester internship and having 3 backlog papers. We understand that this was an exceptional circumstance, and we are happy to assist you.\r\n\r\nYou are eligible for a 100% late fee waiver and can register for up to 4 supplementary exams due to the accredited internship, as per the Controller of Examinations Circular COE/2026/03. However, the maximum supplementary papers allowed is 2 as per the same circular. This concession operates independently of the COE/2026/03 and must be flagged for Examination & Academic Staff resolution. You should contact the Examination & Academic Staff to resolve the inter-office conflict and obtain a binding decision.\r\n\r\nPlease note that the Dean of Academics Circular DA/2026/03B permits up to ",
     "error": ""
   }
 }

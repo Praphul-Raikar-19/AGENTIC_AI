@@ -110,6 +110,7 @@ def render_status_label(status: str) -> str:
     mapping = {
         "awaiting_human_approval": ":orange-badge[Awaiting staff approval]",
         "approved_dispatched": ":green-badge[Approved & dispatched]",
+        "approved_dispatch_failed": ":red-badge[Approved (email send failed)]",
         "rejected_logged": ":red-badge[Rejected & logged]",
         "auto_approved_standard": ":green-badge[Auto-approved]",
     }
@@ -125,11 +126,20 @@ with st.sidebar:
     a2a_up = bool(health.get("a2a_specialist_healthy"))
     n8n_up = bool(health.get("n8n_healthy"))
 
+    smtp_host = health.get("smtp_host", settings.smtp_host)
+    smtp_is_sandbox = bool(health.get("smtp_is_sandbox", "ethereal.email" in smtp_host.lower()))
+    smtp_label = (
+        ":orange-badge[Ethereal sandbox]"
+        if smtp_is_sandbox
+        else (":green-badge[Real SMTP]" if health.get("smtp_configured") else ":red-badge[Not configured]")
+    )
+
     st.table(
         {
             "FastAPI backend": ":green-badge[Online]" if backend_up else ":red-badge[Offline]",
             "A2A specialist (:8001)": ":green-badge[Online]" if a2a_up else ":red-badge[Offline]",
             "n8n workflow (:5678)": ":green-badge[Online]" if n8n_up else ":orange-badge[Offline]",
+            "Email transport": smtp_label,
             "Indexed PDFs": str(health.get("documents_indexed", 0)),
             "LLM backend": f"{health.get('llm_provider', 'ollama')} / {health.get('llm_model', 'llama3.2')}",
         },
@@ -154,6 +164,13 @@ if not backend_up:
         f"FastAPI backend at {BACKEND_URL} is unreachable. Start the A2A specialist server "
         "and FastAPI backend first.",
         title="Backend service offline",
+    )
+elif smtp_is_sandbox:
+    st.warning(
+        f"SMTP is currently set to `{smtp_host}` (`{health.get('smtp_user', '')}`). "
+        "Ethereal intercepts mail for testing and will NOT deliver to external Gmail inboxes. "
+        "Run `python scripts/configure_gmail.py` to switch `.env` and n8n to real Gmail SMTP (`smtp.gmail.com`).",
+        title="Sandbox email mode active (no external Gmail delivery)",
     )
 
 pending_count = sum(1 for c in cases if c.get("workflow_status") == "awaiting_human_approval")
@@ -364,13 +381,31 @@ elif active_section == "Staff HITL review queue":
                 with st.container(border=True):
                     st.subheader("Staff approval or rejection")
                     current_status = case.get("workflow_status", "")
-                    if current_status in ("approved_dispatched", "rejected_logged"):
-                        st.success(
-                            f"Decision already recorded: **{case.get('human_decision', '').upper()}** "
-                            f"by **{case.get('staff_reviewer', '')}**.\n\n"
-                            f"Staff notes: {case.get('staff_notes') or 'None'}",
-                            title="Final staff decision recorded",
-                        )
+                    if current_status in ("approved_dispatched", "approved_dispatch_failed", "rejected_logged"):
+                        if current_status == "approved_dispatch_failed":
+                            n8n_err = (case.get("n8n_dispatch_result") or {}).get("error") or str(
+                                case.get("n8n_dispatch_result") or "n8n SMTP dispatch failed"
+                            )
+                            st.error(
+                                f"Decision approved by **{case.get('staff_reviewer', '')}**, "
+                                f"but n8n email dispatch failed:\n\n`{n8n_err}`",
+                                title="Email dispatch failed",
+                            )
+                        else:
+                            n8n_resp = (case.get("n8n_dispatch_result") or {}).get("response") or {}
+                            msg_id = n8n_resp.get("smtp_message_id", "") if isinstance(n8n_resp, dict) else ""
+                            st.success(
+                                f"Decision already recorded: **{case.get('human_decision', '').upper()}** "
+                                f"by **{case.get('staff_reviewer', '')}**.\n\n"
+                                f"Staff notes: {case.get('staff_notes') or 'None'}"
+                                + (f"\n\nSMTP Message-ID: `{msg_id}`" if msg_id else ""),
+                                title="Final staff decision recorded",
+                            )
+                            if msg_id.endswith("@ethereal.email>"):
+                                st.warning(
+                                    f"Captured in Ethereal sandbox (`{msg_id}`), NOT delivered to external Gmail.",
+                                    title="Ethereal sandbox capture",
+                                )
                         st.text_area(
                             "Final recorded response",
                             value=case.get("final_response", case.get("draft_response", "")),

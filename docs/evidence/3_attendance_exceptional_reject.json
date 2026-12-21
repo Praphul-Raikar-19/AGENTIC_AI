@@ -1,18 +1,18 @@
 {
-  "enquiry_id": "ENQ-20261221-F06C94",
-  "thread_id": "ENQ-20261221-F06C94",
+  "enquiry_id": "ENQ-20261221-F80027",
+  "thread_id": "ENQ-20261221-F80027",
   "student_name": "Rohan Verma",
   "student_email": "j6y34fwc4w4f2wop@ethereal.email",
   "query": "My theory attendance is 67% and lab attendance is 74% due to hospitalization. Can I get medical condonation to appear for exams?",
   "source_channel": "n8n_webhook",
-  "created_at": "2026-12-21T06:27:18.648741+00:00",
+  "created_at": "2026-12-21T07:01:03.868877+00:00",
   "category": "attendance",
   "enquiry_analysis": {
     "category": "attendance",
-    "intent_summary": "Student Rohan Verma is asking for medical condonation to appear for exams due to hospitalization, with theory attendance at 67% and lab attendance at 74%.",
+    "intent_summary": "Rohan Verma is asking for medical condonation to appear for exams due to hospitalization, with theory attendance at 67% and lab attendance at 74%.",
     "exception_requested": true,
-    "specialist_brief": "Please verify if Rohan Verma's attendance meets the revised medical condonation policy threshold of 70% for theory courses, effective Spring 2026, and if his lab attendance of 74% is eligible for condonation. Also, confirm if any additional documentation or procedures need to be followed for this exception.",
-    "raw_agent_output": "{\n  \"category\": \"attendance\",\n  \"intent_summary\": \"Student Rohan Verma is asking for medical condonation to appear for exams due to hospitalization, with theory attendance at 67% and lab attendance at 74%.\",\n  \"exception_requested\": true,\n  \"specialist_brief\": \"Please verify if Rohan Verma's attendance meets the revised medical condonation policy threshold of 70% for theory courses, effective Spring 2026, and if his lab attendance of 74% is eligible for condonation. Also, confirm if any additional documentation or procedures need to be followed for this exception.\""
+    "specialist_brief": "Please verify if Rohan Verma's attendance meets the revised medical condonation policy threshold of 70% for theory courses, as stated in the Circular_Attendance_Amendment_2026_02.pdf, and if his lab attendance of 74% is eligible for condonation under the Strict Laboratory Attendance Policy. If condonation is granted, please provide the necessary documentation and approval process for Rohan Verma to appear for exams.",
+    "raw_agent_output": "{\n  \"category\": \"attendance\",\n  \"intent_summary\": \"Rohan Verma is asking for medical condonation to appear for exams due to hospitalization, with theory attendance at 67% and lab attendance at 74%.\",\n  \"exception_requested\": true,\n  \"specialist_brief\": \"Please verify if Rohan Verma's attendance meets the revised medical condonation policy threshold of 70% for theory courses, as stated in the Circular_Attendance_Amendment_2026_02.pdf, and if his lab attendance of 74% is eligible for condonation under the Strict Laboratory Attendance Policy. If condonation is granted, please provide the necessary documentation and approval process for Rohan Verma to appear for exams.\""
   },
   "retrieved_passages": [
     {
@@ -120,14 +120,14 @@
         }
       ]
     },
-    "task_id": "d0d2ddaa-7b6e-4903-8943-1edd19a1ff02",
-    "context_id": "62aa0eb2-f1fd-48bc-ab9d-0011457755ea",
+    "task_id": "45439005-6d11-4f78-82fd-db6681a81ae9",
+    "context_id": "22497262-8c77-4cb8-9be9-0a7b4ea04a4d",
     "status": "TASK_STATE_COMPLETED",
     "request_payload": {
       "method": "SendMessage",
       "params": {
         "message": {
-          "messageId": "c43c5494-190f-41ba-a379-3d60f18c564d",
+          "messageId": "d1c96018-2a78-4a11-b943-a562020c64c9",
           "role": "ROLE_USER",
           "parts": [
             {
@@ -138,55 +138,42 @@
         },
         "configuration": {}
       },
-      "id": "adc6dccd-9795-4727-921b-6ebd1388476d",
+      "id": "f052f348-c089-4b0e-a15e-a2dd3ef44531",
       "jsonrpc": "2.0"
     },
     "response_payload": {
       "result": {
         "task": {
-          "id": "d0d2ddaa-7b6e-4903-8943-1edd19a1ff02",
-          "contextId": "62aa0eb2-f1fd-48bc-ab9d-0011457755ea",
+          "id": "45439005-6d11-4f78-82fd-db6681a81ae9",
+          "contextId": "22497262-8c77-4cb8-9be9-0a7b4ea04a4d",
           "status": {
             "state": "TASK_STATE_COMPLETED",
             "message": {
-              "messageId": "bd30bc91-9c99-4d59-aeef-e64c8a181310",
-              "contextId": "62aa0eb2-f1fd-48bc-ab9d-0011457755ea",
-              "taskId": "d0d2ddaa-7b6e-4903-8943-1edd19a1ff02",
+              "messageId": "84941e92-e6ea-4d33-8c6b-41963f17d522",
+              "contextId": "22497262-8c77-4cb8-9be9-0a7b4ea04a4d",
+              "taskId": "45439005-6d11-4f78-82fd-db6681a81ae9",
               "role": "ROLE_AGENT",
               "parts": [
                 {
-                  "text": "[exceptional_case] The student's theory attendance is 67% and lab attendance is 74% due to hospitalization. However, the retrieved policy passages indicate that the minimum condonable attendance threshold for theory courses has been raised to 70% from 65% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). The student's theory attendance falls below this threshold, making them ineligible for standard medical condonation. In contrast, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies, but routine laboratory condonation below 75% is not permitted. Therefore, the student's lab attendance of 74% is not sufficient to qualify for medical condonation. Staff adjudication is required to resolve this inter-office conflict.",
+                  "text": "[exceptional_case] The student's theory attendance is 67% and lab attendance is 74% due to hospitalization. However, the retrieved policy passages indicate that the minimum condonable attendance threshold for theory courses has been raised to 70% from 65% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). The student's theory attendance falls below this threshold, making them ineligible for standard medical condonation. In contrast, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies, but routine laboratory condonation below 75% is not permitted. Therefore, the student's lab attendance of 74% does not qualify for condonation. Staff adjudication is required to resolve this inter-office conflict.",
                   "mediaType": "text/plain"
                 }
               ]
             },
-            "timestamp": "2026-12-21T06:27:32.648787Z"
+            "timestamp": "2026-12-21T07:01:17.117029Z"
           },
           "artifacts": [
             {
-              "artifactId": "de4033eb-aa2e-404b-b550-7061a3bc6faf",
+              "artifactId": "b0b3ef3b-272c-4bc2-8d49-15af679d6cf4",
               "name": "policy_specialist_analysis",
               "parts": [
                 {
-                  "text": "{\"policy_status\": \"exceptional_case\", \"specialist_summary\": \"The student's theory attendance is 67% and lab attendance is 74% due to hospitalization. However, the retrieved policy passages indicate that the minimum condonable attendance threshold for theory courses has been raised to 70% from 65% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). The student's theory attendance falls below this threshold, making them ineligible for standard medical condonation. In contrast, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies, but routine laboratory condonation below 75% is not permitted. Therefore, the student's lab attendance of 74% is not sufficient to qualify for medical condonation. Staff adjudication is required to resolve this inter-office conflict.\", \"recommended_answer\": \"The student's theory attendance of 67% and lab attendance of 74% due to hospitalization does not qualify for medical condonation as per the revised policy. The minimum condonable attendance threshold for theory courses has been raised to 70% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). However, the student's lab attendance of 74% is above the threshold of 75% allowed for documented medical emergencies. Therefore, the student is not eligible for medical condonation. [Circular_Library_Update_2026_02.pdf, Page 1, Section 1] and [Circular_Library_Update_2026_02.pdf, Page 1, Section 2] supersede the relevant sections in the Academic_Regulations_Handbook_2025.pdf. Staff adjudication is required to resolve this inter-office conflict.\", \"conflicts_detected\": [{\"conflict_type\": \"superseded_amendment\", \"topic\": \"Attendance Medical Condonation & Lab Attendance\", \"doc_a\": \"Academic_Regulations_Handbook_2025.pdf (Sections 1.2 & 1.3, 2025-08-01)\", \"doc_b\": \"Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10)\", \"summary\": \"Handbook 2025 allowed 65% theory condonation (14-day certificate window) and 5% HOD lab condonation; Circular AC/2026/02 raises theory floor to 70% (7-day window) and bars routine lab condonation below 75%.\", \"is_resolved\": true, \"resolution_note\": \"Resolved by temporal precedence: Circular AC/2026/02 (2026-02-10) supersedes Handbook 2025.\"}], \"missing_evidence\": false, \"missing_evidence_reason\": \"\", \"is_exceptional_case\": true, \"exceptional_case_reason\": \"Student attendance falls below the standard condonation/lab threshold under Circular AC/2026/02 (70% theory floor / 75% lab mandatory) and requires formal Staff & Dean review.\", \"citations\": [{\"source\": \"Academic_Regulations_Handbook_2025.pdf\", \"page\": 1, \"section\": \"Section 1.3 Laboratory and Practical Attendance\", \"quote\": \"Section 1.3 Laboratory and Practical Attendance: Laboratory, studio, and workshop courses require a minimum of 80% attendance. Up to 5% condonation (down to 75%) may be granted by the Head of Department for documented medical emergencies.\"}, {\"source\": \"Academic_Regulations_Handbook_2025.pdf\", \"page\": 1, \"section\": \"Section 1.1 Minimum Attendance Requirement\", \"quote\": \"Section 1.1 Minimum Attendance Requirement: All full-time undergraduate and postgraduate students must maintain a minimum of 75% attendance in each registered theory course to be eligible to appear in the End-Semester Examinations (ESE). Attendance is computed\"}]}",
+                  "text": "{\"policy_status\": \"exceptional_case\", \"specialist_summary\": \"The student's theory attendance is 67% and lab attendance is 74% due to hospitalization. However, the retrieved policy passages indicate that the minimum condonable attendance threshold for theory courses has been raised to 70% from 65% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). The student's theory attendance falls below this threshold, making them ineligible for standard medical condonation. In contrast, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies, but routine laboratory condonation below 75% is not permitted. Therefore, the student's lab attendance of 74% does not qualify for condonation. Staff adjudication is required to resolve this inter-office conflict.\", \"recommended_answer\": \"The student's theory attendance of 67% and lab attendance of 74% due to hospitalization does not qualify for medical condonation as per the revised policy. The minimum condonable attendance threshold for theory courses has been raised to 70% from 65% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). However, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies. [Circular_Attendance_Amendment_2026_02.pdf, Page 1, Section 2]. Therefore, the student's lab attendance of 74% does not qualify for condonation. [Circular_Attendance_Amendment_2026_02.pdf, Page 1, Section 2].\", \"conflicts_detected\": [{\"conflict_type\": \"superseded_amendment\", \"topic\": \"Attendance Medical Condonation & Lab Attendance\", \"doc_a\": \"Academic_Regulations_Handbook_2025.pdf (Sections 1.2 & 1.3, 2025-08-01)\", \"doc_b\": \"Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10)\", \"summary\": \"Handbook 2025 allowed 65% theory condonation (14-day certificate window) and 5% HOD lab condonation; Circular AC/2026/02 raises theory floor to 70% (7-day window) and bars routine lab condonation below 75%.\", \"is_resolved\": true, \"resolution_note\": \"Resolved by temporal precedence: Circular AC/2026/02 (2026-02-10) supersedes Handbook 2025.\"}], \"missing_evidence\": false, \"missing_evidence_reason\": \"\", \"is_exceptional_case\": true, \"exceptional_case_reason\": \"Student attendance falls below the standard condonation/lab threshold under Circular AC/2026/02 (70% theory floor / 75% lab mandatory) and requires formal Staff & Dean review.\", \"citations\": [{\"source\": \"Academic_Regulations_Handbook_2025.pdf\", \"page\": 1, \"section\": \"Section 1.3 Laboratory and Practical Attendance\", \"quote\": \"Section 1.3 Laboratory and Practical Attendance: Laboratory, studio, and workshop courses require a minimum of 80% attendance. Up to 5% condonation (down to 75%) may be granted by the Head of Department for documented medical emergencies.\"}, {\"source\": \"Academic_Regulations_Handbook_2025.pdf\", \"page\": 1, \"section\": \"Section 1.1 Minimum Attendance Requirement\", \"quote\": \"Section 1.1 Minimum Attendance Requirement: All full-time undergraduate and postgraduate students must maintain a minimum of 75% attendance in each registered theory course to be eligible to appear in the End-Semester Examinations (ESE). Attendance is computed\"}]}",
                   "mediaType": "application/json"
                 },
                 {
                   "data": {
-                    "policy_status": "exceptional_case",
-                    "conflicts_detected": [
-                      {
-                        "summary": "Handbook 2025 allowed 65% theory condonation (14-day certificate window) and 5% HOD lab condonation; Circular AC/2026/02 raises theory floor to 70% (7-day window) and bars routine lab condonation below 75%.",
-                        "resolution_note": "Resolved by temporal precedence: Circular AC/2026/02 (2026-02-10) supersedes Handbook 2025.",
-                        "doc_a": "Academic_Regulations_Handbook_2025.pdf (Sections 1.2 & 1.3, 2025-08-01)",
-                        "doc_b": "Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10)",
-                        "is_resolved": true,
-                        "conflict_type": "superseded_amendment",
-                        "topic": "Attendance Medical Condonation & Lab Attendance"
-                      }
-                    ],
-                    "specialist_summary": "The student's theory attendance is 67% and lab attendance is 74% due to hospitalization. However, the retrieved policy passages indicate that the minimum condonable attendance threshold for theory courses has been raised to 70% from 65% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). The student's theory attendance falls below this threshold, making them ineligible for standard medical condonation. In contrast, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies, but routine laboratory condonation below 75% is not permitted. Therefore, the student's lab attendance of 74% is not sufficient to qualify for medical condonation. Staff adjudication is required to resolve this inter-office conflict.",
-                    "is_exceptional_case": true,
+                    "recommended_answer": "The student's theory attendance of 67% and lab attendance of 74% due to hospitalization does not qualify for medical condonation as per the revised policy. The minimum condonable attendance threshold for theory courses has been raised to 70% from 65% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). However, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies. [Circular_Attendance_Amendment_2026_02.pdf, Page 1, Section 2]. Therefore, the student's lab attendance of 74% does not qualify for condonation. [Circular_Attendance_Amendment_2026_02.pdf, Page 1, Section 2].",
                     "citations": [
                       {
                         "source": "Academic_Regulations_Handbook_2025.pdf",
@@ -201,10 +188,23 @@
                         "section": "Section 1.1 Minimum Attendance Requirement"
                       }
                     ],
-                    "recommended_answer": "The student's theory attendance of 67% and lab attendance of 74% due to hospitalization does not qualify for medical condonation as per the revised policy. The minimum condonable attendance threshold for theory courses has been raised to 70% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). However, the student's lab attendance of 74% is above the threshold of 75% allowed for documented medical emergencies. Therefore, the student is not eligible for medical condonation. [Circular_Library_Update_2026_02.pdf, Page 1, Section 1] and [Circular_Library_Update_2026_02.pdf, Page 1, Section 2] supersede the relevant sections in the Academic_Regulations_Handbook_2025.pdf. Staff adjudication is required to resolve this inter-office conflict.",
+                    "conflicts_detected": [
+                      {
+                        "doc_b": "Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10)",
+                        "is_resolved": true,
+                        "topic": "Attendance Medical Condonation & Lab Attendance",
+                        "doc_a": "Academic_Regulations_Handbook_2025.pdf (Sections 1.2 & 1.3, 2025-08-01)",
+                        "resolution_note": "Resolved by temporal precedence: Circular AC/2026/02 (2026-02-10) supersedes Handbook 2025.",
+                        "conflict_type": "superseded_amendment",
+                        "summary": "Handbook 2025 allowed 65% theory condonation (14-day certificate window) and 5% HOD lab condonation; Circular AC/2026/02 raises theory floor to 70% (7-day window) and bars routine lab condonation below 75%."
+                      }
+                    ],
+                    "missing_evidence": false,
+                    "specialist_summary": "The student's theory attendance is 67% and lab attendance is 74% due to hospitalization. However, the retrieved policy passages indicate that the minimum condonable attendance threshold for theory courses has been raised to 70% from 65% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). The student's theory attendance falls below this threshold, making them ineligible for standard medical condonation. In contrast, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies, but routine laboratory condonation below 75% is not permitted. Therefore, the student's lab attendance of 74% does not qualify for condonation. Staff adjudication is required to resolve this inter-office conflict.",
+                    "is_exceptional_case": true,
                     "exceptional_case_reason": "Student attendance falls below the standard condonation/lab threshold under Circular AC/2026/02 (70% theory floor / 75% lab mandatory) and requires formal Staff & Dean review.",
-                    "missing_evidence_reason": "",
-                    "missing_evidence": false
+                    "policy_status": "exceptional_case",
+                    "missing_evidence_reason": ""
                   },
                   "mediaType": "application/json"
                 }
@@ -213,9 +213,9 @@
           ],
           "history": [
             {
-              "messageId": "c43c5494-190f-41ba-a379-3d60f18c564d",
-              "contextId": "62aa0eb2-f1fd-48bc-ab9d-0011457755ea",
-              "taskId": "d0d2ddaa-7b6e-4903-8943-1edd19a1ff02",
+              "messageId": "d1c96018-2a78-4a11-b943-a562020c64c9",
+              "contextId": "22497262-8c77-4cb8-9be9-0a7b4ea04a4d",
+              "taskId": "45439005-6d11-4f78-82fd-db6681a81ae9",
               "role": "ROLE_USER",
               "parts": [
                 {
@@ -227,15 +227,15 @@
           ]
         }
       },
-      "id": "adc6dccd-9795-4727-921b-6ebd1388476d",
+      "id": "f052f348-c089-4b0e-a15e-a2dd3ef44531",
       "jsonrpc": "2.0"
     },
-    "latency_ms": 10064.8
+    "latency_ms": 9107.59
   },
   "specialist_analysis": {
     "policy_status": "exceptional_case",
-    "specialist_summary": "The student's theory attendance is 67% and lab attendance is 74% due to hospitalization. However, the retrieved policy passages indicate that the minimum condonable attendance threshold for theory courses has been raised to 70% from 65% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). The student's theory attendance falls below this threshold, making them ineligible for standard medical condonation. In contrast, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies, but routine laboratory condonation below 75% is not permitted. Therefore, the student's lab attendance of 74% is not sufficient to qualify for medical condonation. Staff adjudication is required to resolve this inter-office conflict.",
-    "recommended_answer": "The student's theory attendance of 67% and lab attendance of 74% due to hospitalization does not qualify for medical condonation as per the revised policy. The minimum condonable attendance threshold for theory courses has been raised to 70% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). However, the student's lab attendance of 74% is above the threshold of 75% allowed for documented medical emergencies. Therefore, the student is not eligible for medical condonation. [Circular_Library_Update_2026_02.pdf, Page 1, Section 1] and [Circular_Library_Update_2026_02.pdf, Page 1, Section 2] supersede the relevant sections in the Academic_Regulations_Handbook_2025.pdf. Staff adjudication is required to resolve this inter-office conflict.",
+    "specialist_summary": "The student's theory attendance is 67% and lab attendance is 74% due to hospitalization. However, the retrieved policy passages indicate that the minimum condonable attendance threshold for theory courses has been raised to 70% from 65% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). The student's theory attendance falls below this threshold, making them ineligible for standard medical condonation. In contrast, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies, but routine laboratory condonation below 75% is not permitted. Therefore, the student's lab attendance of 74% does not qualify for condonation. Staff adjudication is required to resolve this inter-office conflict.",
+    "recommended_answer": "The student's theory attendance of 67% and lab attendance of 74% due to hospitalization does not qualify for medical condonation as per the revised policy. The minimum condonable attendance threshold for theory courses has been raised to 70% from 65% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). However, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies. [Circular_Attendance_Amendment_2026_02.pdf, Page 1, Section 2]. Therefore, the student's lab attendance of 74% does not qualify for condonation. [Circular_Attendance_Amendment_2026_02.pdf, Page 1, Section 2].",
     "conflicts_detected": [
       {
         "conflict_type": "superseded_amendment",
@@ -295,29 +295,29 @@
   ],
   "reviewer_report": {
     "review_passed": false,
-    "review_notes": "The student's theory attendance of 67% and lab attendance of 74% due to hospitalization does not qualify for medical condonation as per the revised policy. The minimum condonable attendance threshold for theory courses has been raised to 70% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). However, the student's lab attendance of 74% is above the threshold of 75% allowed for documented medical emergencies. Therefore, the student is not eligible for medical condonation. [Circular_Library_Update_2026_02.pdf, Page 1, Section 1] and [Circular_Library_Update_2026_02.pdf, Page 1, Section 2] supersede the relevant sections in the Academic_Regulations_Handbook_2025.pdf. Staff adjudication is required to resolve this inter-office conflict. The Academic_Regulations_Handbook_2025.pdf (Sections 1.2 & 1.3, 2025-08-01) vs Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10) indicates that the Handbook 2025 allowed 65% theory condonation (14-day certificate window) and 5% HOD lab condonation; Circular AC/2026/02 raises theory floor to 70% (7-day window) and bars routine lab condonation below 75%. The case has been flagged for Campus Staff adjudication/approval before final confirmation.",
-    "raw_agent_output": "{\n  \"review_passed\": true,\n  \"review_notes\": \"The student's theory attendance of 67% and lab attendance of 74% due to hospitalization does not qualify for medical condonation as per the revised policy. The minimum condonable attendance threshold for theory courses has been raised to 70% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). However, the student's lab attendance of 74% is above the threshold of 75% allowed for documented medical emergencies. Therefore, the student is not eligible for medical condonation. [Circular_Library_Update_2026_02.pdf, Page 1, Section 1] and [Circular_Library_Update_2026_02.pdf, Page 1, Section 2] supersede the relevant sections in the Academic_Regulations_Handbook_2025.pdf. Staff adjudication is required to resolve this inter-office conflict. The Academic_Regulations_Handbook_2025.pdf (Sections 1.2 & 1.3, 2025-08-01) vs Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10) indicates that the Handbook 2025 allowed 65% theory condonation (14-day certificate window) and 5% HOD lab condonation; Circular AC/2026/02 raises theory floor to 70% (7-day window) and bars routine lab condonation below 75%. The case has been flagged for Campus Staff adjudication/approval before final confirmation.\",\n  \"draft_response\": \"Dear Rohan Verma,\\n\\nThank you for reaching out to us regarding your medical condonation request due to hospitalization. We understand that your theory attendance is 67% and lab attendance is 74%.\\n\\nHowever, as per the revised policy, the minimum condonable attendance threshold for theory courses has been raised to 70% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). This means that your theory attendance falls below this threshold, making you ineligible for standard medical condonation.\\n\\nOn the other hand, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies, but routine laboratory condonation below 75% is not permitted. Therefore, your lab attendance of 74% is not sufficient to qualify for medical condonation.\\n\\nWe have reviewed the relevant policy passages and superseded circulars, including [Circular_Library_Update_2026_02.pdf, Page 1, Section 1] and [Circular_Library_Update_2026_02.pdf, Page 1, Section 2], which supersede the relevant sections in the Academic_Regulations_Handbook_2025.pdf. We also note that the Academic_Regulations_Handbook_2025.pdf (Sections 1.2 & 1.3, 2025-08-01) vs Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10) indicates that the Handbook 2025 allowed 65% theory condonation (14-day certificate window) and 5% HOD lab condonation; Circular AC/2026/02 raises theory floor to 70% (7-day window) and bars routine lab condonation below 75.\\n\\nIn light of this, we regret to inform you that your request for medical condonation is not approved. We recommend that you consult with your academic department and seek their guidance on this matter.\\n\\nPlease note that this decision has been made in accordance with the revised policy and superseded circulars. If you have any further questions or concerns, please do not hesitate to reach out to us.\\n\\nThank you for your understanding.\\n\\nSincerely,\\n\\nNorthbridge Campus Helpdesk Team\\n\\nSources Cited:\\n- [Academic_Regulations_Handbook_2025.pdf, Page 1, Section 1.3 Laboratory and Practical Attendance]\\n- [Academic_Regulations_Handbook_2025.pdf, Page 1, Section 1.1 Minimum Attendance Requirement]\""
+    "review_notes": "The student's theory attendance of 67% and lab attendance of 74% due to hospitalization does not qualify for medical condonation as per the revised policy. The minimum condonable attendance threshold for theory courses has been raised to 70% from 65% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). However, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies. [Circular_Attendance_Amendment_2026_02.pdf, Page 1, Section 2]. Therefore, the student's lab attendance of 74% does not qualify for condonation. [Circular_Attendance_Amendment_2026_02.pdf, Page 1, Section 2]. The Academic_Regulations_Handbook_2025.pdf (Sections 1.2 & 1.3, 2025-08-01) has been superseded by Circular_Attendance_Amendment_2026_02.pdf, which raises the theory floor to 70% and bars routine lab condonation below 75%. The case has been flagged for Campus Staff adjudication/approval before final confirmation.",
+    "raw_agent_output": "{\n  \"review_passed\": true,\n  \"review_notes\": \"The student's theory attendance of 67% and lab attendance of 74% due to hospitalization does not qualify for medical condonation as per the revised policy. The minimum condonable attendance threshold for theory courses has been raised to 70% from 65% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). However, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies. [Circular_Attendance_Amendment_2026_02.pdf, Page 1, Section 2]. Therefore, the student's lab attendance of 74% does not qualify for condonation. [Circular_Attendance_Amendment_2026_02.pdf, Page 1, Section 2]. The Academic_Regulations_Handbook_2025.pdf (Sections 1.2 & 1.3, 2025-08-01) has been superseded by Circular_Attendance_Amendment_2026_02.pdf, which raises the theory floor to 70% and bars routine lab condonation below 75%. The case has been flagged for Campus Staff adjudication/approval before final confirmation.\",\n  \"draft_response\": \"Dear Rohan Verma,\\n\\nThank you for reaching out to us regarding your medical condonation request due to hospitalization. Your theory attendance is 67% and lab attendance is 74%. However, the retrieved policy passages indicate that the minimum condonable attendance threshold for theory courses has been raised to 70% from 65% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). The student's theory attendance falls below this threshold, making them ineligible for standard medical condonation. In contrast, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies, but routine laboratory condonation below 75% is not permitted. Therefore, the student's lab attendance of 74% does not qualify for condonation. [Circular_Attendance_Amendment_2026_02.pdf, Page 1, Section 2].\\n\\nPlease note that the Academic_Regulations_Handbook_2025.pdf (Sections 1.2 & 1.3, 2025-08-01) has been superseded by Circular_Attendance_Amendment_2026_02.pdf, which raises the theory floor to 70% and bars routine lab condonation below 75%. The case has been flagged for Campus Staff adjudication/approval before final confirmation.\\n\\nWe appreciate your understanding in this matter and will keep you updated on the progress. If you have any further questions or concerns, please do not hesitate to reach out to us.\\n\\nThank you for your cooperation.\\n\\nBest regards,\\nNorthbridge Campus Helpdesk Team\\n\\nSources Cited:\\n- [Academic_Regulations_Handbook_2025.pdf, Page 1, Section 1.3 Laboratory and Practical Attendance]\\n- [Academic_Regulations_Handbook_2025.pdf, Page 1, Section 1.1 Minimum Attendance Requirement]\""
   },
   "route_category": "escalate_exceptional",
   "needs_human_approval": true,
   "escalation_reasons": [
     "Exceptional Case Petition: Student attendance falls below the standard condonation/lab threshold under Circular AC/2026/02 (70% theory floor / 75% lab mandatory) and requires formal Staff & Dean review."
   ],
-  "draft_response": "Dear Rohan Verma,\n\nThank you for reaching out to us regarding your medical condonation request due to hospitalization. We understand that your theory attendance is 67% and lab attendance is 74%.\n\nHowever, as per the revised policy, the minimum condonable attendance threshold for theory courses has been raised to 70% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). This means that your theory attendance falls below this threshold, making you ineligible for standard medical condonation.\n\nOn the other hand, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies, but routine laboratory condonation below 75% is not permitted. Therefore, your lab attendance of 74% is not sufficient to qualify for medical condonation.\n\nWe have reviewed the relevant policy passages and superseded circulars, including [Circular_Library_Update_2026_02.pdf, Page 1, Section 1] and [Circular_Library_Update_2026_02.pdf, Page 1, Section 2], which supersede the relevant sections in the Academic_Regulations_Handbook_2025.pdf. We also note that the Academic_Regulations_Handbook_2025.pdf (Sections 1.2 & 1.3, 2025-08-01) vs Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10) indicates that the Handbook 2025 allowed 65% theory condonation (14-day certificate window) and 5% HOD lab condonation; Circular AC/2026/02 raises theory floor to 70% (7-day window) and bars routine lab condonation below 75.\n\nIn light of this, we regret to inform you that your request for medical condonation is not approved. We recommend that you consult with your academic department and seek their guidance on this matter.\n\nPlease note that this decision has been made in accordance with the revised policy and superseded circulars. If you have any further questions or concerns, please do not hesitate to reach out to us.\n\nThank you for your understanding.\n\nSincerely,\n\nNorthbridge Campus Helpdesk Team\n\nSources Cited:\n- [Academic_Regulations_Handbook_2025.pdf, Page 1, Section 1.3 Laboratory and Practical Attendance]\n- [Academic_Regulations_Handbook_2025.pdf, Page 1, Section 1.1 Minimum Attendance Requirement]",
+  "draft_response": "Dear Rohan Verma,\n\nThank you for reaching out to us regarding your medical condonation request due to hospitalization. Your theory attendance is 67% and lab attendance is 74%. However, the retrieved policy passages indicate that the minimum condonable attendance threshold for theory courses has been raised to 70% from 65% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). The student's theory attendance falls below this threshold, making them ineligible for standard medical condonation. In contrast, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies, but routine laboratory condonation below 75% is not permitted. Therefore, the student's lab attendance of 74% does not qualify for condonation. [Circular_Attendance_Amendment_2026_02.pdf, Page 1, Section 2].\n\nPlease note that the Academic_Regulations_Handbook_2025.pdf (Sections 1.2 & 1.3, 2025-08-01) has been superseded by Circular_Attendance_Amendment_2026_02.pdf, which raises the theory floor to 70% and bars routine lab condonation below 75%. The case has been flagged for Campus Staff adjudication/approval before final confirmation.\n\nWe appreciate your understanding in this matter and will keep you updated on the progress. If you have any further questions or concerns, please do not hesitate to reach out to us.\n\nThank you for your cooperation.\n\nBest regards,\nNorthbridge Campus Helpdesk Team\n\nSources Cited:\n- [Academic_Regulations_Handbook_2025.pdf, Page 1, Section 1.3 Laboratory and Practical Attendance]\n- [Academic_Regulations_Handbook_2025.pdf, Page 1, Section 1.1 Minimum Attendance Requirement]",
   "workflow_status": "rejected_logged",
   "human_decision": "rejected",
   "staff_reviewer": "Dr. Meera Kulkarni",
   "staff_notes": "Rejected pending Campus Medical Officer countersigned certificate (required within 7 days under AC/2026/02 Section 1) and VC waiver for lab <75%.",
-  "final_response": "Dear Rohan Verma,\n\nThank you for reaching out to us regarding your medical condonation request due to hospitalization. We understand that your theory attendance is 67% and lab attendance is 74%.\n\nHowever, as per the revised policy, the minimum condonable attendance threshold for theory courses has been raised to 70% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). This means that your theory attendance falls below this threshold, making you ineligible for standard medical condonation.\n\nOn the other hand, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies, but routine laboratory condonation below 75% is not permitted. Therefore, your lab attendance of 74% is not sufficient to qualify for medical condonation.\n\nWe have reviewed the relevant policy passages and superseded circulars, including [Circular_Library_Update_2026_02.pdf, Page 1, Section 1] and [Circular_Library_Update_2026_02.pdf, Page 1, Section 2], which supersede the relevant sections in the Academic_Regulations_Handbook_2025.pdf. We also note that the Academic_Regulations_Handbook_2025.pdf (Sections 1.2 & 1.3, 2025-08-01) vs Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10) indicates that the Handbook 2025 allowed 65% theory condonation (14-day certificate window) and 5% HOD lab condonation; Circular AC/2026/02 raises theory floor to 70% (7-day window) and bars routine lab condonation below 75.\n\nIn light of this, we regret to inform you that your request for medical condonation is not approved. We recommend that you consult with your academic department and seek their guidance on this matter.\n\nPlease note that this decision has been made in accordance with the revised policy and superseded circulars. If you have any further questions or concerns, please do not hesitate to reach out to us.\n\nThank you for your understanding.\n\nSincerely,\n\nNorthbridge Campus Helpdesk Team\n\nSources Cited:\n- [Academic_Regulations_Handbook_2025.pdf, Page 1, Section 1.3 Laboratory and Practical Attendance]\n- [Academic_Regulations_Handbook_2025.pdf, Page 1, Section 1.1 Minimum Attendance Requirement]",
+  "final_response": "Dear Rohan Verma,\n\nThank you for reaching out to us regarding your medical condonation request due to hospitalization. Your theory attendance is 67% and lab attendance is 74%. However, the retrieved policy passages indicate that the minimum condonable attendance threshold for theory courses has been raised to 70% from 65% as per Circular_Attendance_Amendment_2026_02.pdf (AC/2026/02, 2026-02-10). The student's theory attendance falls below this threshold, making them ineligible for standard medical condonation. In contrast, the laboratory and practical attendance policy allows for up to 5% condonation (down to 75%) for documented medical emergencies, but routine laboratory condonation below 75% is not permitted. Therefore, the student's lab attendance of 74% does not qualify for condonation. [Circular_Attendance_Amendment_2026_02.pdf, Page 1, Section 2].\n\nPlease note that the Academic_Regulations_Handbook_2025.pdf (Sections 1.2 & 1.3, 2025-08-01) has been superseded by Circular_Attendance_Amendment_2026_02.pdf, which raises the theory floor to 70% and bars routine lab condonation below 75%. The case has been flagged for Campus Staff adjudication/approval before final confirmation.\n\nWe appreciate your understanding in this matter and will keep you updated on the progress. If you have any further questions or concerns, please do not hesitate to reach out to us.\n\nThank you for your cooperation.\n\nBest regards,\nNorthbridge Campus Helpdesk Team\n\nSources Cited:\n- [Academic_Regulations_Handbook_2025.pdf, Page 1, Section 1.3 Laboratory and Practical Attendance]\n- [Academic_Regulations_Handbook_2025.pdf, Page 1, Section 1.1 Minimum Attendance Requirement]",
   "n8n_dispatch_result": {
     "ok": true,
     "status_code": 200,
     "webhook_url": "http://n8n:5678/webhook/campus-decision",
     "response": {
       "ok": true,
-      "logged_at": "2026-12-21T06:27:53.617Z",
+      "logged_at": "2026-12-21T07:01:39.901Z",
       "event": "human_rejected_hold",
-      "enquiry_id": "ENQ-20261221-F06C94",
+      "enquiry_id": "ENQ-20261221-F80027",
       "student_email": "j6y34fwc4w4f2wop@ethereal.email",
       "human_decision": "rejected",
       "staff_reviewer": "Dr. Meera Kulkarni",
@@ -328,15 +328,15 @@
   },
   "trace_events": [
     {
-      "timestamp": "2026-12-21T06:27:18.648751+00:00",
+      "timestamp": "2026-12-21T07:01:03.868883+00:00",
       "node": "intake",
       "summary": "Enquiry received from channel 'n8n_webhook'.",
       "details": {
-        "enquiry_id": "ENQ-20261221-F06C94"
+        "enquiry_id": "ENQ-20261221-F80027"
       }
     },
     {
-      "timestamp": "2026-12-21T06:27:22.587178+00:00",
+      "timestamp": "2026-12-21T07:01:08.011924+00:00",
       "node": "enquiry_node",
       "summary": "CrewAI Enquiry Agent classified topic='attendance', retrieved 5 passage(s).",
       "details": {
@@ -345,19 +345,19 @@
       }
     },
     {
-      "timestamp": "2026-12-21T06:27:32.654364+00:00",
+      "timestamp": "2026-12-21T07:01:17.121931+00:00",
       "node": "a2a_specialist_node",
-      "summary": "A2A call to Campus Policy Specialist Agent (task=d0d2ddaa-7b6e-4903-8943-1edd19a1ff02) returned status='exceptional_case' in 10064.8ms.",
+      "summary": "A2A call to Campus Policy Specialist Agent (task=45439005-6d11-4f78-82fd-db6681a81ae9) returned status='exceptional_case' in 9107.59ms.",
       "details": {
-        "task_id": "d0d2ddaa-7b6e-4903-8943-1edd19a1ff02",
+        "task_id": "45439005-6d11-4f78-82fd-db6681a81ae9",
         "policy_status": "exceptional_case",
         "conflicts_count": 1,
         "citations_count": 2,
-        "latency_ms": 10064.8
+        "latency_ms": 9107.59
       }
     },
     {
-      "timestamp": "2026-12-21T06:27:52.799568+00:00",
+      "timestamp": "2026-12-21T07:01:39.299396+00:00",
       "node": "reviewer_node",
       "summary": "CrewAI Response Reviewer routed to 'escalate_exceptional' (escalation_flags=1).",
       "details": {
@@ -368,7 +368,7 @@
       }
     },
     {
-      "timestamp": "2026-12-21T06:27:52.800688+00:00",
+      "timestamp": "2026-12-21T07:01:39.300370+00:00",
       "node": "exceptional_triage_node",
       "summary": "Escalated to Campus Staff because request requires exceptional policy waiver/approval.",
       "details": {
@@ -378,7 +378,7 @@
       }
     },
     {
-      "timestamp": "2026-12-21T06:27:53.531443+00:00",
+      "timestamp": "2026-12-21T07:01:39.849777+00:00",
       "node": "human_approval_node",
       "summary": "Staff 'Dr. Meera Kulkarni' recorded decision='rejected'.",
       "details": {
@@ -388,7 +388,7 @@
       }
     },
     {
-      "timestamp": "2026-12-21T06:27:53.627735+00:00",
+      "timestamp": "2026-12-21T07:01:39.907243+00:00",
       "node": "n8n_log_rejected_node",
       "summary": "Triggered n8n decision webhook to log staff rejection (ok=True).",
       "details": {
@@ -397,9 +397,9 @@
         "webhook_url": "http://n8n:5678/webhook/campus-decision",
         "response": {
           "ok": true,
-          "logged_at": "2026-12-21T06:27:53.617Z",
+          "logged_at": "2026-12-21T07:01:39.901Z",
           "event": "human_rejected_hold",
-          "enquiry_id": "ENQ-20261221-F06C94",
+          "enquiry_id": "ENQ-20261221-F80027",
           "student_email": "j6y34fwc4w4f2wop@ethereal.email",
           "human_decision": "rejected",
           "staff_reviewer": "Dr. Meera Kulkarni",

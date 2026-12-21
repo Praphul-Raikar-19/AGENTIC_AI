@@ -275,13 +275,19 @@ def n8n_dispatch_approved_node(state: CampusWorkflowState) -> dict[str, Any]:
     """Node 6a: Notify n8n webhook to log approved outcome and send real email via SMTP."""
     payload = _build_n8n_decision_payload(state, "approved")
     n8n_res = notify_n8n_staff_decision(payload)
+    resp_body = n8n_res.get("response") if isinstance(n8n_res.get("response"), dict) else {}
+    email_sent = bool(n8n_res.get("ok")) and bool(resp_body.get("email_sent", True))
+    status = "approved_dispatched" if email_sent else "approved_dispatch_failed"
     return {
         "n8n_dispatch_result": n8n_res,
-        "workflow_status": "approved_dispatched",
+        "workflow_status": status,
         "trace_events": _trace(
             state,
             "n8n_dispatch_approved_node",
-            f"Triggered n8n decision webhook for approved email dispatch (ok={n8n_res.get('ok')}).",
+            (
+                f"Triggered n8n decision webhook for approved email dispatch "
+                f"(ok={n8n_res.get('ok')}, email_sent={email_sent})."
+            ),
             n8n_res,
         ),
     }

@@ -110,7 +110,7 @@
     },
     {
       "parameters": {
-        "fromEmail": "={{ $json.sender_email || $json.student_email }}",
+        "fromEmail": "={{ $json.sender_email || $env.GMAIL_USER || $json.student_email }}",
         "toEmail": "={{ $json.student_email }}",
         "subject": "={{ $json.formatted_subject }}",
         "emailFormat": "text",
